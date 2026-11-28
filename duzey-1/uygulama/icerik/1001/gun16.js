@@ -169,7 +169,7 @@ Piyasa bozucu eylemler, makul bir ekonomik veya finansal gerekçeyle **açıklan
     },
     {
       s: "Bir analistin, alternatif konaklama imkânı bulunmayan bir tesis ziyaretinde konaklama masrafının ziyaret edilen şirketçe karşılanmasını kabul etmesi SPEK açısından nasıl değerlendirilir?",
-      c: ["Masraf şirketçe karşılandığı için bağımsızlık ve tarafsızlık kuralının açık ihlalidir.", "Seyahat iş için yapıldığından ve alternatif konaklama olmadığından aykırılık oluşturmaz.", "Analiz raporu yayımlanmadan önce yapıldığı için gerçek dışı gösterimdir.", "Şirketle ilişki kurulduğu için piyasa bozucu eylem kapsamındadır.", "Konaklama bir menfaat olduğundan bilgi suistimali suçunu oluşturur."],
+      c: ["Masraf ziyaret edilen şirketçe karşılandığı için bağımsızlık ve tarafsızlık kuralının açık ihlalidir.", "Seyahat iş için yapıldığından ve alternatif konaklama olmadığından aykırılık oluşturmaz.", "Analiz raporu yayımlanmadan önce yapıldığı için gerçek dışı gösterimdir.", "Şirketle ilişki kurulduğu için piyasa bozucu eylem kapsamındadır.", "Konaklama bir menfaat olduğundan bilgi suistimali suçunu oluşturur."],
       d: 1,
       a: "Resmi nottaki örneğe göre seyahat **iş için** yapıldığından ve bölgede **alternatif konaklama olmadığından**, masrafların şirketçe karşılanması SPEK'e **aykırılık oluşturmaz**.",
       k: "1001 resmi not s. 148"

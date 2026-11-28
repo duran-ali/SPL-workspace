@@ -143,7 +143,7 @@ SPL.deneme("1003", {
     },
     {
       s: "VİOP'ta gün içi fiyat dalgalanmaları nedeniyle bir hesabın teminatı **gün içi sürdürme seviyesinin altına** inmiştir. Bu durumda hangisi olur?",
-      c: ["Bekleyen pasif emirler otomatik iptal edilir ve pozisyon artırıcı emir iletimi engellenir.", "Hesaptaki tüm pozisyonlar Takasbank tarafından derhal ve tamamen re'sen kapatılır.", "Hesaba hemen teminat tamamlama çağrısı yapılır ve ertesi gün 15:00'e kadar süre verilir.", "Gün içinde hiçbir işlem yapılmaz; teminat kontrolü gün sonunda yapılır.", "Hesap pozisyon artırıcı emir verebilir; mevcut pozisyonlarını kapatamaz."],
+      c: ["Bekleyen pasif emirler otomatik iptal edilir ve pozisyon artırıcı emir iletimi engellenir.", "Hesaptaki tüm pozisyonlar Takasbank tarafından derhal ve tamamen re'sen kapatılır.", "Hesaba hemen teminat tamamlama çağrısı yapılır ve ertesi iş günü saat 15:00'e kadar süre verilir.", "Gün içinde hiçbir işlem yapılmaz; teminat kontrolü gün sonunda yapılır.", "Hesap pozisyon artırıcı emir verebilir; mevcut pozisyonlarını kapatamaz."],
       d: 0,
       a: "Teminat gün içi sürdürme seviyesinin altına inerse hesap **riskli** sayılır: **bekleyen pasif emirler anında iptal edilir** ve yalnızca pozisyon azaltıcı işlemlere izin verilir. Yatırımcı teminat yatırarak veya ters işlemle pozisyonunu azaltarak seviyeyi aşarsa engel kalkar. Teminat tamamlama çağrısı gün içi kontrolle değil, **gün sonu** değerlemesiyle ilgilidir.",
       k: "1003 resmi not s. 167, 170"

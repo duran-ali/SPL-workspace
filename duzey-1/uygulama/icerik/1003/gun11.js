@@ -132,7 +132,7 @@ Tahvil fiyatı, gelecekteki nakit akışlarının **cari piyasa faiziyle** bugü
     },
     {
       s: "Kupon oranı piyasa faiz oranının altında kalan bir tahvil için hangisi doğrudur?",
-      c: ["Nominal değerinin üzerinde (primli) işlem görür.", "Nominal değerinin altında (iskontolu) işlem görür.", "Nominal değerine eşit (başabaş) işlem görür.", "Kredi riski olmadığı için fiyatı sabit kalır.", "Vade sonunda yatırımcı için sermaye kaybı oluşur."],
+      c: ["Nominal değerinin üzerinde (primli) işlem görür.", "Nominal değerinin altında (iskontolu) işlem görür.", "Nominal değerine eşit (başabaş) işlem görür.", "Kredi riski olmadığı için fiyatı sabit kalır.", "Vade sonunda tahvili elinde tutan yatırımcı için sermaye kaybı oluşur."],
       d: 1,
       a: "Kupon piyasa faizinin altındaysa tahvil ancak **iskontolu** fiyattan alıcı bulur. Yatırımcı vade sonunda nominal değeri alarak **sermaye kazancı** elde eder.",
       k: "1003 resmi not s. 102–103"

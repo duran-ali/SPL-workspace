@@ -189,7 +189,7 @@ Performans bilgisi **tam, doğru, kesin, anlaşılır** olmalı ve **gösterge v
     },
     {
       s: "Aşağıdakilerden hangisi gizliliğin korunması davranış kuralının **istisnalarından** biridir?",
-      c: ["Bilginin aile üyeleriyle paylaşılması", "Mevzuat gereği şüpheli işlem bildirimi yapılması", "Müşteriyle ilişkinin sona ermesi", "Bilginin pazarlama amacıyla kullanılması", "Bilginin başka bir aracı kurumla paylaşılması"],
+      c: ["Bilginin aile üyeleriyle paylaşılması", "Mevzuat gereği şüpheli işlem bildirimi yapılması", "Müşteriyle ilişkinin sona ermesi", "Bilginin pazarlama amacıyla kullanılması", "Bilginin müşteri onayı olmadan başka bir aracı kurumla paylaşılması"],
       d: 1,
       a: "İstisnalar: bilginin **yasa dışı eylemlerle** ilgili olması, **mevzuat gereği açıklanmasının zorunlu** olması (örneğin MASAK'a şüpheli işlem bildirimi) ve **müşterinin izni**. Kural, ilişki **bittikten sonra da** geçerlidir.",
       k: "1001 resmi not s. 158–159"

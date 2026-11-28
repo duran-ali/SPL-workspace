@@ -241,7 +241,7 @@ Bankalarda **sermaye şartı** aranmaz. Bankanın kendi risk yönetim birimi bu 
     },
     {
       s: "Yurt dışında yerleşik bir finansal kuruluşun faaliyetlerinin Türkiye'de yerleşik kişilere yönelik kabul edilmesi için aşağıdakilerden hangisi **yeterli değildir?**",
-      c: ["Türkiye'de bir iş yeri veya irtibat ofisi açması", "Türkçe hizmet veren bir internet sitesi oluşturması", "Türkiye'de yerleşik bir kişi aracılığıyla tanıtım yapması", "Türkiye'de yerleşik kişinin kendi inisiyatifiyle hesap açması", "Türkiye'deki yatırımcılara doğrudan pazarlama yapması"],
+      c: ["Türkiye'de bir iş yeri veya irtibat ofisi açması", "Türkçe hizmet veren bir internet sitesi oluşturması", "Türkiye'de yerleşik bir kişi aracılığıyla faaliyetlerinin tanıtımını yapması", "Türkiye'de yerleşik kişinin kendi inisiyatifiyle hesap açması", "Türkiye'deki yatırımcılara doğrudan pazarlama yapması"],
       d: 3,
       a: "Tanıtım, reklam ya da pazarlama olmadan yatırımcının **tamamen kendi inisiyatifiyle** aldığı hizmet Tebliğ kapsamı **dışındadır**. Diğer üç hal (iş yeri, Türkçe site, tanıtım ve pazarlama) faaliyeti Türkiye'ye yönelik hale getirir.",
       k: "1005 resmi not s. 3"

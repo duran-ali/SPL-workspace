@@ -240,7 +240,7 @@ Kurul gerekirse altyapının **bağımsız kuruluşlarca denetlenmesini** isteye
     },
     {
       s: "Tezgahüstü türev araç işlemlerinde müşterinin teminatı **sürdürme teminat oranının altına** düştüğünde aracı kurum ne yapar?",
-      c: ["Müşteriyi doğrudan temerrüde düşmüş sayar ve tüm pozisyonları hemen kapatır.", "Teminat tamamlama çağrısı yapar; teminat başlangıç teminat oranına çıkarılır.", "Teminatın sürdürme teminat oranına kadar tamamlanmasını ister.", "Müşteriye kredi kullandırarak eksik teminatı kendisi kapatır.", "Kurula bildirimde bulunur ve müşterinin tüm işlemlerini durdurur."],
+      c: ["Müşteriyi bildirim yapmadan doğrudan temerrüde düşmüş sayar ve tüm pozisyonları hemen kapatır.", "Teminat tamamlama çağrısı yapar; teminat başlangıç teminat oranına çıkarılır.", "Teminatın sürdürme teminat oranına kadar tamamlanmasını ister.", "Müşteriye kredi kullandırarak eksik teminatı kendisi kapatır.", "Kurula bildirimde bulunur ve müşterinin tüm işlemlerini durdurur."],
       d: 1,
       a: "Sürdürme oranının altına düşülünce **teminat tamamlama çağrısı** yapılır ve teminat **başlangıç teminat oranına** çıkarılır. Çağrıya süresinde uyulmazsa müşteri ihbara gerek kalmadan temerrüde düşer. Banka otomatik ödemesi kullanılabilir, ama müşterinin kredilendirilmesi sonucunu doğuracak şekilde kullanılamaz.",
       k: "1005 resmi not s. 13"

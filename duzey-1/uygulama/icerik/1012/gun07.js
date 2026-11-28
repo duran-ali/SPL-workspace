@@ -179,7 +179,7 @@ Portföy saklama hizmeti dört işten oluşur:
     },
     {
       s: "Portföy saklayıcısı, portföy sınırlamalarına aykırı bir işlemi işlem gerçekleştikten sonra tespit ederse ve PYŞ düzeltme yapmazsa ne yapmalıdır?",
-      c: ["Hiçbir işlem yapmaz.", "İşlemi kendisi iptal eder.", "Durumu en seri şekilde SPK'ya bildirir.", "Saklama sözleşmesini derhal fesheder.", "Yatırımcılara doğrudan tazminat öder."],
+      c: ["Hiçbir işlem yapmaz.", "İşlemi kendisi iptal eder.", "Durumu en seri şekilde SPK'ya bildirir.", "PYŞ ile yaptığı saklama sözleşmesini derhal fesheder.", "Yatırımcılara doğrudan tazminat öder."],
       d: 2,
       a: "Saklayıcı önce düzeltme ister; düzeltme yapılmazsa durumu **en seri şekilde SPK'ya** bildirir. Bu yükümlülüğü yerine getirmezse doğan zarardan sorumludur.",
       k: "1012 resmi not s. 61"

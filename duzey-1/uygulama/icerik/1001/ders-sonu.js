@@ -105,7 +105,7 @@ SPL.dersSonu("1001", {
     },
     {
       s: "Kurumsal yönetim uyum raporu (URF) ve kurumsal yönetim bilgi formu (KYBF) şablonları en geç ne zamana kadar KAP'ta doldurulmalıdır?",
-      c: ["Hesap dönemi sonunu izleyen 10 gün içinde ve her halde bağımsız denetim raporundan önce", "Finansal raporların bildirim süresi içinde ve her halde genel kuruldan en az 3 hafta önce", "Genel kurul tarihinden sonraki 30 gün içinde, toplantı tutanağıyla birlikte", "Her çeyrek dönem sonunu izleyen 15 gün içinde, ara dönem raporlarla birlikte", "Kurul talep ettiğinde, talebi izleyen 10 iş günü içinde"],
+      c: ["Hesap dönemi sonunu izleyen 10 gün içinde ve her halde bağımsız denetim raporunun yayımlanmasından önce", "Finansal raporların bildirim süresi içinde ve her halde genel kuruldan en az 3 hafta önce", "Genel kurul tarihinden sonraki 30 gün içinde, toplantı tutanağıyla birlikte", "Her çeyrek dönem sonunu izleyen 15 gün içinde, ara dönem raporlarla birlikte", "Kurul talep ettiğinde, talebi izleyen 10 iş günü içinde"],
       d: 1,
       a: "Şablonlar yıllık olarak **finansal raporların bildirim süresi içinde** ve her halde **genel kuruldan en az 3 hafta önce** KAP'ta doldurulur. Sürdürülebilirlik uyum raporu için de aynı süre geçerlidir.",
       k: "1001 resmi not s. 95–96"
@@ -113,7 +113,7 @@ SPL.dersSonu("1001", {
     // --- Kurumsal Yönetim Tebliği ve İlkeleri (11–12. günler) ---
     {
       s: "Paylarını ilk kez halka arz eden bir ortaklık, Kurumsal Yönetim Tebliği'ne aykırı mevcut teminat, rehin, ipotek ve kefaletlerini ne zamana kadar sıfırlamak zorundadır?",
-      c: ["Halka arz tarihine kadar", "İşlem görmeye başladıktan sonraki 6 ay içinde", "İşlem görmeye başladığı yılı takip eden ikinci yılın sonuna kadar", "İşlem görmeye başladığı yılı takip eden dördüncü yılın sonuna kadar", "Sıfırlama zorunluluğu yoktur"],
+      c: ["Halka arz tarihine kadar", "İşlem görmeye başladıktan sonraki 6 ay içinde", "İşlem görmeye başladığı yılı takip eden ikinci takvim yılının sonuna kadar", "İşlem görmeye başladığı yılı takip eden dördüncü yılın sonuna kadar", "Sıfırlama zorunluluğu yoktur"],
       d: 3,
       a: "Aykırı TRİK'ler, payların borsada işlem görmeye başladığı yılı takip eden **dördüncü yılın sonuna kadar** sıfır düzeyine indirilir.",
       k: "1001 resmi not s. 100"

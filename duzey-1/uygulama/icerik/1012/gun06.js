@@ -153,7 +153,7 @@ Takasbank, piyasaların işlerliğini tehdit eden olağanüstü durumlarda şu t
     },
     {
       s: "Takasbank, tahsis ve taahhüt edeceği sermaye miktarlarını ne zaman günceller?",
-      c: ["Her ay sonunda, aylık mali tablolara göre", "Her çeyrek sonunda, ara dönem raporlarına göre", "Yılda bir kez, en geç yılın dördüncü ayının ilk iş günü", "Yılda iki kez, Ocak ve Temmuz aylarının ilk iş günü", "Her temerrüt olayından sonra, olayı izleyen iş günü"],
+      c: ["Her ay sonunda, aylık mali tablolara göre", "Her çeyrek sonunda, ara dönem raporlarına göre", "Yılda bir kez, en geç yılın dördüncü ayının ilk iş günü", "Yılda iki kez, Ocak ve Temmuz aylarının ilk iş günü itibarıyla", "Her temerrüt olayından sonra, olayı izleyen iş günü"],
       d: 2,
       a: "Tahsis ve taahhüt sermaye miktarları **yılda bir kez**, en geç içinde bulunulan yılın **dördüncü ayının ilk iş günü** güncellenir ve internet sitesinde duyurulur.",
       k: "1012 resmi not s. 47"

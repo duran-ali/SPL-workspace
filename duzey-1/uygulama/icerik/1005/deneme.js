@@ -12,7 +12,7 @@ SPL.deneme("1005", {
     },
     {
       s: "Tezgahüstü türev araç işlemlerinde aracı kurumun **teminatlandırma politikasıyla** ilgili hangisi doğrudur?",
-      c: ["Teminat durumları genel müdüre en az haftalık raporlanır; politika değişikliklerine yönetim kurulu karar verir.", "Teminatlandırma politikası genel müdürün onayıyla değiştirilir; yönetim kuruluna bilgi verilmesi yeterlidir.", "Müşterilerin teminat durumları yılda bir kez, yıl sonu itibarıyla yönetim kuruluna raporlanır.", "Teminatlandırma politikası Kurul tarafından her aracı kurum için ayrı ayrı belirlenir.", "Teminatlandırma süreci, bağımsızlığı korunması için iç kontrol prosedürlerinin dışında tutulur."],
+      c: ["Teminat durumları genel müdüre en az haftalık raporlanır; politika değişikliklerine yönetim kurulu karar verir.", "Teminatlandırma politikası genel müdürün onayıyla değiştirilir; yönetim kuruluna yalnızca bilgi verilmesi yeterlidir.", "Müşterilerin teminat durumları yılda bir kez, yıl sonu itibarıyla yönetim kuruluna raporlanır.", "Teminatlandırma politikası Kurul tarafından her aracı kurum için ayrı ayrı belirlenir.", "Teminatlandırma süreci, bağımsızlığı korunması için iç kontrol prosedürlerinin dışında tutulur."],
       d: 0,
       a: "Müşterilerin teminat durumları **genel müdüre en az haftalık** olarak raporlanır. Teminatlandırma politikasının oluşturulması ve yürütülmesi aracı kurumun **iç kontrol prosedürlerinde** yer alır; politikadaki değişiklik önerilerini **yönetim kurulu** karara bağlar.",
       k: "1005 resmi not s. 12"
@@ -221,7 +221,7 @@ SPL.deneme("1005", {
     },
     {
       s: "Kaldıraçlı işlemlerde müşterinin **yatırdığı teminattan daha fazla zarara** uğraması halinde hangisi doğrudur?",
-      c: ["Talep edilemez; talebe dayalı profesyonel müşteri yazılı talep ederse bu koruma kalkabilir.", "Zararın tamamı, müşterinin türüne bakılmaksızın her müşteriden ayrıca talep edilebilir.", "Zarar genel müşterilerden talep edilebilir; profesyonel müşterilerden ise talep edilemez.", "Teminatı aşan zarar, Yatırımcı Tazmin Merkezi tarafından müşteri adına karşılanır.", "Profesyonel müşteriler dahil hiçbir müşteri türü için bu koruma yazılı talep ile kalkmaz."],
+      c: ["Talep edilemez; talebe dayalı profesyonel müşteri yazılı talep ederse bu koruma kalkabilir.", "Teminatı aşan zararın tamamı, müşterinin türüne bakılmaksızın her müşteriden ayrıca talep edilebilir.", "Zarar genel müşterilerden talep edilebilir; profesyonel müşterilerden ise talep edilemez.", "Teminatı aşan zarar, Yatırımcı Tazmin Merkezi tarafından müşteri adına karşılanır.", "Profesyonel müşteriler dahil hiçbir müşteri türü için bu koruma yazılı talep ile kalkmaz."],
       d: 0,
       a: "Genel müşteri ve talebe dayalı profesyonel müşteriler için teminatı aşan kayba yol açacak işlem yaptırılamaz ve teminatı aşan zarar **müşteriden talep edilemez**. Ancak **talebe dayalı profesyonel müşteri yazılı olarak talep ederse** bu hüküm onun için uygulanmayabilir.",
       k: "1005 resmi not s. 8, 11"
@@ -249,7 +249,7 @@ SPL.deneme("1005", {
     },
     {
       s: "Kaldıraçlı işlemlerde aracı kurumların açıkladığı fiyat ve alım satım fiyat farkı verileriyle ilgili olarak **Birlik** ne yapar?",
-      c: ["Verileri bir yıl saklar; belirli düzeyi aşan sapmaları haftalık kamuya duyurur.", "Verileri beş yıl saklar; tespit ettiği sapmaları Kurula gizli olarak bildirir.", "Her aracı kurumun fiyatlarını yayımlanmadan önce inceleyerek onaylar.", "Sapma tespit edilen kurumların faaliyet iznini doğrudan iptal eder.", "Verileri tutmaz; müşteri şikâyeti geldiğinde ilgili kurumdan ister."],
+      c: ["Verileri bir yıl saklar; belirli düzeyi aşan sapmaları haftalık kamuya duyurur.", "Verileri beş yıl süreyle saklar; tespit ettiği sapmaları yalnızca Kurula gizli olarak bildirir.", "Her aracı kurumun fiyatlarını yayımlanmadan önce inceleyerek onaylar.", "Sapma tespit edilen kurumların faaliyet iznini doğrudan iptal eder.", "Verileri tutmaz; müşteri şikâyeti geldiğinde ilgili kurumdan ister."],
       d: 0,
       a: "Kaldıraçlı işlemlerde açıklanan fiyatlar ve farklar Birliğe aktarılır. Birlik her kurum için geçmişe dönük fiyat ve fark serisi oluşturur, **bir yıl saklar** ve istatistiki yöntemlerle belirli düzeyi aşan **sapmaları kurum bazında haftalık olarak** kamuya duyurur.",
       k: "1005 resmi not s. 19"
@@ -340,7 +340,7 @@ SPL.deneme("1005", {
     },
     {
       s: "Kitle fonlamasıyla fonlanan şirket, fesih, iflas davası veya yönetim kontrolünün el değiştirmesi gibi hususları **ne zaman** kamuya açıklamalıdır?",
-      c: ["Ortaya çıktığı veya öğrenildiği tarihten itibaren iki iş günü içinde", "Ortaya çıktığı ayı izleyen ayın on beşinci gününe kadar", "Ortaya çıktığı yılın sonunda yayımlanan yıllık faaliyet raporunda", "Ortaya çıktığı veya öğrenildiği tarihten itibaren otuz gün içinde", "Yatırımcıların platforma yazılı talepte bulunması üzerine"],
+      c: ["Ortaya çıktığı veya öğrenildiği tarihten itibaren iki iş günü içinde", "Ortaya çıktığı ayı izleyen ayın on beşinci gününe kadar", "Ortaya çıktığı yılın sonunda yayımlanan yıllık faaliyet raporunda", "Ortaya çıktığı veya şirketçe öğrenildiği tarihten itibaren otuz gün içinde", "Yatırımcıların platforma yazılı talepte bulunması üzerine"],
       d: 0,
       a: "Fonlanan şirkete ilişkin fesih, konkordato, iflas davası, tasfiye, **yönetim kontrolünün el değiştirmesi** ve borçlanmaya dayalı kampanyalarda temerrüt bilgileri; ortaya çıktığı veya öğrenildiği tarihten itibaren **iki iş günü** içinde açıklanır.",
       k: "1005 resmi not s. 126"

@@ -152,7 +152,7 @@ Kullanım kâr-zararı **yalnızca nakdi uzlaşmalı** opsiyonlarda hesaplanır.
     },
     {
       s: "Önceki günden taşınan ve kapatılmayan bir vadeli işlem pozisyonunun kesinleşmiş kâr/zararı hesaplanırken hangi fiyat farkı kullanılır?",
-      c: ["Pozisyonun kapatıldığı fiyat − açıldığı fiyat", "Gün sonu uzlaşma fiyatı − pozisyonun açıldığı fiyat", "Gün sonu uzlaşma fiyatı − önceki günün uzlaşma fiyatı", "Dayanak varlığın spot fiyatı − vadeli fiyat", "Kullanım fiyatı − dayanak varlığın piyasa fiyatı"],
+      c: ["Pozisyonun kapatıldığı fiyat − açıldığı fiyat", "Gün sonu uzlaşma fiyatı − pozisyonun ilk açıldığı işlem fiyatı", "Gün sonu uzlaşma fiyatı − önceki günün uzlaşma fiyatı", "Dayanak varlığın spot fiyatı − vadeli fiyat", "Kullanım fiyatı − dayanak varlığın piyasa fiyatı"],
       d: 2,
       a: "Önceki günden taşınan ve devam eden pozisyonlarda fark, **gün sonu uzlaşma fiyatı ile önceki gün sonu uzlaşma fiyatı** arasındadır; bu fark miktar ve çarpanla çarpılır.",
       k: "1012 resmi not s. 140"

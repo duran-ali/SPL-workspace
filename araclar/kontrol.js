@@ -12,6 +12,8 @@ const { sabitMi, yukle, sorular, secilenler } = require("./yukle");
 const argv = process.argv.slice(2);
 const liste = argv.includes("--liste");
 const GUN_SORU = 8, SONU_SORU = 25, DENEME_SORU = 50, GUCLU = 1.3;
+// Highest allowed rate (%) of questions whose correct option is the longest; chance is 20%.
+const SINIR = 28;
 
 let toplamHata = 0;
 const satirlar = [];
@@ -54,14 +56,16 @@ for (const d of secilenler(argv)) {
     const L = q.c.map(c => String(c).length);
     const mx = Math.max(...L);
     if (L[q.d] !== mx) continue;
-    enUzun++;
+    // Ties share the credit: if k options tie for longest, the correct one counts 1/k,
+    // so a set with no length cue at all scores the chance rate (20%).
+    enUzun += 1 / L.filter(x => x === mx).length;
     const ikinci = [...L].sort((a, b) => b - a)[1];
     if (mx >= GUCLU * ikinci) hatalar.push(id + ": doğru şık belirgin uzun / correct option clearly longest (" + mx + " vs " + ikinci + ")");
     else if (liste) uyari.push(id + ": doğru şık en uzun (" + mx + " vs " + ikinci + ")");
   }
 
   const oran = karisik ? Math.round(100 * enUzun / karisik) : 0;
-  if (oran > 35) hatalar.push("doğru=en uzun oranı %" + oran + " (sınır %35)");
+  if (oran > SINIR) hatalar.push("doğru=en uzun oranı %" + oran + " (sınır %" + SINIR + ")");
   toplamHata += hatalar.length;
 
   satirlar.push([

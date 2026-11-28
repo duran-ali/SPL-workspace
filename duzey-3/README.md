@@ -32,7 +32,7 @@ A few points conflict within the 1008 note. They are not tested, and the day sho
 
 ## Question review (November 2026)
 The 283 questions of course 1008 were checked the same way as Levels 1 and 2 (`node ../araclar/kontrol.js 1008`, `node ../araclar/benzer.js 1008`):
-- Where options are shuffled, the correct option is the longest one in about 26% of questions, and in no question is it clearly longer than the others (1.3× or more).
+- Where options are shuffled, the correct option is the longest one in about 22% of questions (ties for longest count as shared, so a set with no length cue scores the 20% chance rate), and in no question is it clearly longer than the others (1.3× or more).
 - Correct answers are spread across A–E (57/57/57/55/57).
 - End-of-course and mock exam questions were screened for similarity against the daily questions.
 

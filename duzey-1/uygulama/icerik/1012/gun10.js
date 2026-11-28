@@ -205,7 +205,7 @@ Karşı taraf Y'nin ters repoyla aldığı 75 nominal kıymet ise **1101 deposun
     },
     {
       s: "BAP Repo–Ters Repo Pazarı'nda zincirleme repo işlemiyle ilgili hangisi doğrudur?",
-      c: ["İkinci repo işleminin vadesi birinci işlemin vadesinden en az bir gün önce olmalıdır.", "İkinci repo işleminin vadesi birinci işlemin vadesiyle aynı gün olmalıdır.", "Ters repo ile alınan kıymetler hiçbir şekilde yeniden repo işlemine konu edilemez.", "Zincirleme repo Pay Senedi Repo Pazarı'nda yapılır.", "İkinci işlemin vadesi birinci işlemin vadesinden sonra olmalıdır."],
+      c: ["İkinci repo işleminin vadesi birinci işlemin vadesinden en az bir gün önce olmalıdır.", "İkinci repo işleminin vadesi birinci işlemin vadesiyle aynı gün olmalıdır.", "Ters repo ile alınan kıymetler hiçbir şekilde ve hiçbir vadede yeniden repo işlemine konu edilemez.", "Zincirleme repo Pay Senedi Repo Pazarı'nda yapılır.", "İkinci işlemin vadesi birinci işlemin vadesinden sonra olmalıdır."],
       d: 0,
       a: "Ters repoyla alınıp 1101 nolu hesapta bloke tutulan kıymetler başka bir repo işleminde kullanılabilir; ancak **ikinci işlemin vadesi birincinin vadesinden en az bir gün önce** olmalıdır.",
       k: "1012 resmi not s. 91"

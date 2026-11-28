@@ -217,7 +217,7 @@ SPL.gun("1001", 14, {
     },
     {
       s: "Garantili ve koruma amaçlı fonlarla ilgili hangisi doğrudur?",
-      c: ["Vadeleri en az 1 ay olmalıdır; garanti vade sonunda fon kurucusuna aittir.", "Garanti koşula bağlanabilir ve garantör vade içinde garantiden cayabilir.", "Vadeleri en az 6 ay olmalıdır; garanti fona aittir, koşula bağlanamaz ve garantiden cayılamaz.", "Pay fiyatları yılda bir kez, vade sonunda hesaplanır ve ilan edilir.", "Vade içinde fonun türü ve yatırım stratejisi kurucu tarafından serbestçe değiştirilebilir."],
+      c: ["Vadeleri en az 1 ay olmalıdır; garanti vade sonunda fon kurucusuna aittir.", "Garanti koşula bağlanabilir ve garantör vade içinde garantiden cayabilir.", "Vadeleri en az 6 ay olmalıdır; garanti fona aittir, koşula bağlanamaz ve garantiden cayılamaz.", "Pay fiyatları yılda bir kez, vade sonunda hesaplanır ve ilan edilir.", "Vade içinde fonun türü ve yatırım stratejisi kurucu tarafından Kurul onayı aranmaksızın serbestçe değiştirilebilir."],
       d: 2,
       a: "Garantili ve koruma amaçlı fonların vadesi **en az 6 ay**dır. **Garanti fona aittir**, ödeme hiçbir koşula bağlanamaz ve garantiden cayılamaz. Pay fiyatları **en az ayda iki kez** hesaplanır. Vade içinde strateji ve tür değiştirilemez.",
       k: "1001 resmi not s. 130–132"

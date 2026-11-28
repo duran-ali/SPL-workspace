@@ -53,7 +53,7 @@ Pass rule: at least 50 in each course and an average of at least 60.
 
 ## Question review (November 2026)
 All 860 questions (1001: 219, 1003: 235, 1005: 187, 1012: 219) were checked for answer patterns:
-- Where options are shuffled, the correct option is the longest one in 33–35% of questions, and in no question is it clearly longer than the others (1.3× or more).
+- Where options are shuffled, the correct option is the longest one in 24–25% of questions (ties for longest count as shared, so a set with no length cue scores the 20% chance rate), and in no question is it clearly longer than the others (1.3× or more).
 - Where option order is fixed (statement lists, numeric options), correct answers are spread evenly across A–E.
 - Give-away absolute words in distractors ("only", "never", "always") were reduced.
 - Mock exam questions were screened for similarity against the daily and end-of-course questions; near-duplicates were replaced.

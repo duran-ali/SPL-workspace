@@ -229,7 +229,7 @@ Kurul; ihracın büyüklüğüne, yatırımcılara, garantilere, borsada işlem 
     },
     {
       s: "Kayıtlı sermaye sisteminde yönetim kuruluna verilen sermaye artırım yetkisi ile ilgili hangisi doğrudur?",
-      c: ["Genel kurul tarafından süresiz olarak verilir ve ancak genel kurulca geri alınabilir.", "Genel kurul tarafından en çok 5 yıl süreyle verilir ve 5 yıllık dönemlerle uzatılabilir.", "Kurul tarafından en çok 3 yıl süreyle verilir ve süre dolunca uzatılamaz.", "Kurul tarafından en çok 10 yıl süreyle verilir ve 10 yıllık dönemlerle yenilenir.", "Yetki verilse bile her sermaye artırımında ayrıca genel kurul kararı alınır."],
+      c: ["Genel kurul tarafından süresiz olarak verilir ve ancak yeni bir genel kurul kararıyla geri alınabilir.", "Genel kurul tarafından en çok 5 yıl süreyle verilir ve 5 yıllık dönemlerle uzatılabilir.", "Kurul tarafından en çok 3 yıl süreyle verilir ve süre dolunca uzatılamaz.", "Kurul tarafından en çok 10 yıl süreyle verilir ve 10 yıllık dönemlerle yenilenir.", "Yetki verilse bile her sermaye artırımında ayrıca genel kurul kararı alınır."],
       d: 1,
       a: "Yetki genel kurulca **en çok 5 yıl** için verilir ve **en çok 5 yıllık** dönemlerle genel kurul kararıyla uzatılabilir. Yönetim kurulu bu süre içinde esas sözleşmedeki **kayıtlı sermaye tavanına** kadar artırım yapabilir.",
       k: "1001 resmi not s. 23"
