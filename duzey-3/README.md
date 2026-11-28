@@ -16,7 +16,7 @@ Level 3 has 12 courses (e-LS exam guide, section 3). Nine of them are the Level 
 |---|---|---|
 | 1008 | Genel Ekonomi (General Economics) | **Ready:** 26 days, 208 mini-test questions, 25-question end-of-course test, 50 mock exam questions |
 | 1009 | Temel Finans Matematiği ve Değerleme Yöntemleri (Basic Financial Mathematics and Valuation Methods) | Coming |
-| – | Kurumlarda ve Sermaye Piyasasında Vergilendirme (Taxation of Companies and Capital Markets) | Coming (course code not confirmed yet) |
+| 1013 | Kurumlarda ve Sermaye Piyasasında Vergilendirme (Taxation of Companies and Capital Markets) | Coming |
 | 1002, 1004, 1006, 1007, 1010, 1016 | Level 2 courses | Shared with Level 2 |
 | 1003, 1005, 1012 | Level 1 courses | Shared with Levels 1 and 2 |
 

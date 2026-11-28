@@ -32,6 +32,12 @@ Ayrıntılı alt başlıklar: [02_konu_haritasi.md](02_konu_haritasi.md)
 - **Girilen tüm konuların aritmetik ortalaması en az 60**
 - Bütün konuları aynı oturumda geçmek zorunlu değil.
 
+## Tekrar sınava girme (SPL Sıkça Sorulan Sorular, md. 17–18)
+- e-LS'de girilecek sınav konusu sayısında sınır yoktur.
+- Daha önce girdiğin bir sınav konusuna **tekrar girebilmek için aradan 30 gün geçmesi** gerekir.
+- Başvurup sınava **girmediysen** 30 gün kuralı uygulanmaz.
+- Kaynak: https://spl.com.tr/sikca-sorulan-sorular/ (28.11.2026'da kontrol edildi).
+
 ## Geçerlilik (md. 12/2-3)
 - Başarılı notların süresi dolmaz. Ancak lisans için gereken son sınav tarihinden **3 yıldan eski** notlar kullanılacaksa, o konunun yenileme eğitimini tamamlamak gerekir.
 
