@@ -195,7 +195,7 @@ Fark büyükse "**aşırı** kârda" ya da "**aşırı** zararda" denir. Fiyatla
     },
     {
       s: "Varantlarla ilgili hangisi **yanlıştır?**",
-      c: ["Borsa İstanbul'da Pay Piyasası'nda işlem görür.", "Özellikleri ihraççı tarafından belirlenir.", "Yatırımcının maksimum riski ödediği primle sınırlıdır.", "Yatırımcılar varant yazarak ihraççı konumuna geçebilir.", "Yatırımcıdan teminat istenmez."],
+      c: ["Borsa İstanbul'da Pay Piyasası'nda işlem görür.", "Özellikleri ihraççı tarafından belirlenir.", "Varant alan yatırımcının maksimum riski ödediği primle sınırlıdır.", "Yatırımcılar varant yazarak ihraççı konumuna geçebilir.", "Yatırımcıdan teminat istenmez."],
       d: 3,
       a: "Her varantın **tek bir ihraççısı** vardır; yatırımcı varant **yazamaz**, bu yüzden risk yaratan taraf olamaz ve teminat istenmez.",
       k: "1003 resmi not s. 183"

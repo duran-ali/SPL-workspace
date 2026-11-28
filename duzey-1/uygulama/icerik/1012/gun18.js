@@ -196,7 +196,7 @@ Kursun son günü, tüm piyasaları birleştiren **Takasbank teminat yönetimi**
     },
     {
       s: "Teminatların iadesiyle ilgili Takasbank MKT Yönetmeliği'ndeki esas hangisidir?",
-      c: ["Teminatlar türüne bakılmaksızın her zaman nakit olarak iade edilir.", "Aynen iade esastır; olmazsa mislen, o da olmazsa eşdeğeri iade edilir.", "Teminatlar iade edilmez; üyelik sona erince garanti fonuna aktarılır.", "Teminatlar yalnızca mislen, yani aynı tür ve miktarda iade edilir.", "Teminatlar üye talep ederse iade edilir; aksi halde nemalandırılır."],
+      c: ["Teminatlar türüne bakılmaksızın her zaman nakit olarak iade edilir.", "Aynen iade esastır; olmazsa mislen, o da olmazsa eşdeğeri iade edilir.", "Teminatlar iade edilmez; üyelik sona erince tamamı garanti fonuna aktarılır.", "Teminatlar yalnızca mislen, yani aynı tür ve miktarda iade edilir.", "Teminatlar üye talep ederse iade edilir; aksi halde nemalandırılır."],
       d: 1,
       a: "Teminatların **aynen** iadesi esastır; aynen iade mümkün değilse **mislen**, o da mümkün değilse **eşdeğerleri** üzerinden iade yapılır.",
       k: "1012 resmi not s. 171"

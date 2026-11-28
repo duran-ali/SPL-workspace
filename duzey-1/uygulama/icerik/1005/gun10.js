@@ -201,7 +201,7 @@ Müşterinin hesabında **5.000 TL** nakit var.
   sorular: [
     {
       s: "Alım satım aracılığı yetki belgesine sahip bir aracı kurumun kredili alım ve açığa satış işlemlerine başlayabilmesiyle ilgili hangisi doğrudur?",
-      c: ["Kurul'dan ayrıca faaliyet izni alması ve izin belgesini tescil ettirmesi gerekir.", "Şartları sağladığını Kurula tevsik eder; 30 iş günü içinde aksi bildirilmezse başlar.", "Takasbank'tan kredi limiti tahsisi ve izin alması yeterlidir.", "Borsa İstanbul'a pay piyasası üyesi olması yeterlidir.", "20 iş günü içinde Kuruldan yazılı onay alınması zorunludur."],
+      c: ["Kurul'dan ayrıca faaliyet izni alması ve izin belgesini ticaret siciline tescil ettirmesi gerekir.", "Şartları sağladığını Kurula tevsik eder; 30 iş günü içinde aksi bildirilmezse başlar.", "Takasbank'tan kredi limiti tahsisi ve izin alması yeterlidir.", "Borsa İstanbul'a pay piyasası üyesi olması yeterlidir.", "20 iş günü içinde Kuruldan yazılı onay alınması zorunludur."],
       d: 1,
       a: "Bu işlemler **izne değil bildirime** tabidir. Aracı kurum mekân, donanım, personel ve muhasebe şartlarını Kurula tevsik eder; **30 iş günü** içinde aksi bildirilmezse işlemlere başlar.",
       k: "1005 resmi not s. 92"
@@ -243,7 +243,7 @@ Müşterinin hesabında **5.000 TL** nakit var.
     },
     {
       s: "Kredili alımda özkaynak tamamlama bildirimiyle ilgili aşağıdaki ifadelerden hangisi **yanlıştır?**",
-      c: ["Özkaynak oranı %35'in altına düşünce bildirim yapılır.", "Müşteriden özkaynağı başlangıç oranı olan %50'ye tamamlaması istenir.", "Bildirim en seri iletişim aracıyla yapılır ve teyit alınır.", "Özkaynak, bildirimden itibaren en geç 5 iş günü içinde tamamlanmalıdır.", "Özkaynak tamamlanana kadar müşterinin alım emirleri yerine getirilmez."],
+      c: ["Özkaynak oranı %35'in altına düşünce bildirim yapılır.", "Müşteriden özkaynağını başlangıç özkaynak oranı olan %50'ye tamamlaması istenir.", "Bildirim en seri iletişim aracıyla yapılır ve teyit alınır.", "Özkaynak, bildirimden itibaren en geç 5 iş günü içinde tamamlanmalıdır.", "Özkaynak tamamlanana kadar müşterinin alım emirleri yerine getirilmez."],
       d: 3,
       a: "Özkaynak, bildirimden itibaren **2 iş gününü geçmeyecek** şekilde sözleşmedeki süre içinde tamamlanır. Tamamlanmazsa kurum ihbarname göndermeden araçları satarak krediyi kapatabilir.",
       k: "1005 resmi not s. 100"

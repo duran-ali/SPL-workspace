@@ -273,7 +273,7 @@ SPKn md. 3'e göre kolektif yatırım kuruluşları **yatırım fonları** ve **
     },
     {
       s: "Kitle fonlaması ile ilgili hangisi **doğrudur?**",
-      c: ["Kitle fonlama platformları, kampanyalarda toplanan fonlar bakımından ihraççı statüsündedir.", "Kitle fonlamasıyla para toplanmasında Kurulca onaylanmış izahname hazırlanması zorunludur.", "Kitle fonlaması, SPKn'de sayılan yatırım hizmetlerinden biri olarak düzenlenmiştir.", "Bilgi formunu imzalayanlar, formdaki yanlış, yanıltıcı veya eksik bilgilerden müteselsilen sorumludur.", "Borçlanmaya dayalı kitle fonlamasına sermaye piyasası mevzuatı yerine bankacılık mevzuatı uygulanır."],
+      c: ["Kitle fonlama platformları, kampanyalarda toplanan fonlar bakımından ihraççı statüsündedir.", "Kitle fonlamasıyla para toplanmasında Kurulca onaylanmış izahname hazırlanması zorunludur.", "Kitle fonlaması, SPKn'de sayılan yatırım hizmetlerinden biri olarak düzenlenmiştir.", "Bilgi formunu imzalayanlar, formdaki yanlış, yanıltıcı veya eksik bilgilerden müteselsilen sorumludur.", "Borçlanmaya dayalı kitle fonlamasına her durumda sermaye piyasası mevzuatı yerine bankacılık mevzuatı uygulanır."],
       d: 3,
       a: "**Bilgi formunu imzalayanlar** formdaki hatalardan **müteselsilen** sorumludur. Platformlar ihraççı ya da halka açık ortaklık değildir. İzahname gerekmez. Kitle fonlaması yatırım hizmeti veya yan hizmet değildir. Borçlanmaya dayalı kitle fonlamasına bankacılık mevzuatı **uygulanmaz**.",
       k: "1001 resmi not s. 32–33"

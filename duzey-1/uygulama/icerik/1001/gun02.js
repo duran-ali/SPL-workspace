@@ -219,7 +219,7 @@ Sorumluluk **hukuki**dir. Zarar, izahnamedeki **yanlış, yanıltıcı veya eksi
     },
     {
       s: "MKK'da kayden izlenen sermaye piyasası araçlarını konu alan bir teminat sözleşmesinde, araçların mülkiyetinin kimde kalacağına dair hüküm bulunmamaktadır. Bu durumda hangisi doğrudur?",
-      c: ["Mülkiyet teminat alana geçmiş sayılır.", "Mülkiyet teminat alana geçmemiş sayılır.", "Sözleşme geçersizdir.", "Mülkiyet MKK'ya geçer.", "Mülkiyeti Kurul belirler."],
+      c: ["Mülkiyet sözleşme tarihinde teminat alana geçmiş sayılır.", "Mülkiyet teminat alana geçmemiş sayılır.", "Sözleşme geçersizdir.", "Mülkiyet MKK'ya geçer.", "Mülkiyeti Kurul belirler."],
       d: 1,
       a: "Md. 47'ye göre mülkiyet sözleşmeyle teminat alana devredilebilir ya da teminat verende kalabilir. Sözleşmede hüküm yoksa mülkiyet **teminat alana geçmemiş** sayılır. Sözleşmenin **yazılı** yapılması geçerlilik şartıdır.",
       k: "1001 resmi not s. 12"

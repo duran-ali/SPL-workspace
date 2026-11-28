@@ -225,7 +225,7 @@ Garanti fonu, şu iki tutardan **büyük olanından az olamaz**:
     },
     {
       s: "Temerrüt faizine itirazla ilgili hangisi doğrudur?",
-      c: ["İtiraz, sonuçlanıncaya kadar temerrüt faizinin ödenmesini durdurur.", "İtiraz süresi, tahakkuk tarihinden itibaren bir aydır.", "Tahakkuktan itibaren en geç bir hafta içinde yapılır; ödemeyi durdurmaz.", "İtirazları Sermaye Piyasası Kurulu inceleyip karara bağlar.", "İtiraz sözlü olarak, telefonla yapılır."],
+      c: ["Yapılan itiraz, sonuçlanıncaya kadar temerrüt faizinin ödenmesini durdurur.", "İtiraz süresi, tahakkuk tarihinden itibaren bir aydır.", "Tahakkuktan itibaren en geç bir hafta içinde yapılır; ödemeyi durdurmaz.", "İtirazları Sermaye Piyasası Kurulu inceleyip karara bağlar.", "İtiraz sözlü olarak, telefonla yapılır."],
       d: 2,
       a: "İtiraz, tahakkuk tarihinden itibaren **en geç bir hafta** içinde yazıyla yapılır; **ödemeyi durdurmaz**. Takasbank'taki komite karar verir; olumlu sonuçta faiz iade edilir.",
       k: "1012 resmi not s. 44"

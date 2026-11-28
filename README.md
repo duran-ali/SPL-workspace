@@ -29,7 +29,7 @@ A free study app for the licensing exams that SPL (Sermaye Piyasası Lisanslama 
 |---|---|---|---|
 | Level 1 (Düzey 1) | **Ready** | 1001, 1003, 1005, 1012 | [`duzey-1/`](duzey-1/) |
 | Level 2 (Düzey 2) | **Ready** | 1002, 1004, 1006, 1007, 1010, 1016 + 1003, 1005, 1012 shared with Level 1 | [`duzey-2/`](duzey-2/) |
-| Level 3 (Düzey 3) | **In progress** | 1008 ready; 1009 and the taxation course coming; nine courses shared with Level 2 | [`duzey-3/`](duzey-3/) |
+| Level 3 (Düzey 3) | **In progress** | 1008 ready; 1009 and 1013 (taxation) coming; nine courses shared with Level 2 | [`duzey-3/`](duzey-3/) |
 
 Level 1 has about 860 questions; Level 2 adds about 2,100 in its own six courses and Level 3 about 280 so far. Course lists, topic summaries and question counts are in each level's README: [`duzey-1/README.md`](duzey-1/README.md) · [`duzey-2/README.md`](duzey-2/README.md) · [`duzey-3/README.md`](duzey-3/README.md)
 
@@ -119,7 +119,7 @@ SPL.gun("1016", 1, {
 ## Question quality rules
 Every course is checked against these rules before it is published:
 1. **Source-bound.** Every fact comes from SPL's official note (or the primary legislation it cites), and `k` gives the page. Facts on which official sources conflict are not tested (see "Conflicts in the official sources" in [`duzey-1/README.md`](duzey-1/README.md)).
-2. **No length give-away.** In shuffled questions the correct option is the longest in no more than about 30–35% of questions, and never clearly longer than the rest (1.3× the next longest or more).
+2. **No length give-away.** In shuffled questions the correct option is the longest in no more than 28% of questions (chance is 20%; ties for longest count as shared), and never clearly longer than the rest (1.3× the next longest or more).
 3. **Spread answers.** Correct positions are spread evenly across A–E; this matters most for fixed-order questions.
 4. **Plausible distractors.** Wrong options come from the same topic. Give-away absolute words ("yalnız", "hiçbir zaman", "her zaman") are avoided unless the source uses them.
 5. **No repeats.** End-of-course and mock questions test facts that the daily questions of that course do not ask; near-duplicates are replaced.

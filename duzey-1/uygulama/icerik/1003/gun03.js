@@ -258,7 +258,7 @@ Ek satış hariç halka arz edilen payların piyasa değerine göre (2026):
     },
     {
       s: "Payları ilk defa halka arz edilen ortaklığın %10 ve üzeri paya sahip ortakları, payları borsada işlem görmeye başladıktan sonra hangi kısıtlamaya tabidir?",
-      c: ["6 ay boyunca borsada veya borsa dışında hiçbir şekilde pay satamazlar.", "1 yıl boyunca paylarını borsada halka arz fiyatının altında satamazlar.", "2 yıl boyunca paylarını borsa dışında, özel satış yoluyla satamazlar.", "Herhangi bir satış kısıtlamasına tabi değildirler.", "Paylarını nitelikli yatırımcılara satmak zorundadırlar."],
+      c: ["6 ay boyunca borsada veya borsa dışında hiçbir şekilde ve hiçbir fiyattan pay satamazlar.", "1 yıl boyunca paylarını borsada halka arz fiyatının altında satamazlar.", "2 yıl boyunca paylarını borsa dışında, özel satış yoluyla satamazlar.", "Herhangi bir satış kısıtlamasına tabi değildirler.", "Paylarını nitelikli yatırımcılara satmak zorundadırlar."],
       d: 1,
       a: "%10 ve üzeri pay sahipleri ile yönetim kontrolünü elinde bulunduranlar, işlem görmeye başlamadan itibaren **1 yıl** süreyle paylarını **halka arz fiyatının altında** borsada satamaz. Bu süre içindeki devirler için özel durum açıklaması gerekir.",
       k: "1003 resmi not s. 29"

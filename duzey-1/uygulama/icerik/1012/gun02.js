@@ -175,7 +175,7 @@ Bu durumda kayıtlar üzerinde işlem yetkisini **MKK** ya da MKK'nın belirleyi
     },
     {
       s: "MKK Yönetmeliği'nin TCMB ile ilgili uygulamasına ilişkin hangisi doğrudur?",
-      c: ["TCMB, kamu kurumu olduğu için MKK üyesi olamaz.", "TCMB'ye talebi üzerine özel üyelik verilir; disiplin cezası hükümleri uygulanmaz.", "TCMB'nin üyeliği MKK yönetim kurulu kararıyla geçici olarak durdurulabilir.", "TCMB, üyelik için sorumluluk sigortası yaptırmak zorundadır.", "TCMB, MKK'ya değil EKK'ya üye olur."],
+      c: ["TCMB, kamu kurumu olduğu için MKK üyesi olamaz.", "TCMB'ye talebi üzerine özel üyelik verilir; disiplin cezası hükümleri uygulanmaz.", "TCMB'nin üyeliği MKK yönetim kurulu kararıyla her zaman geçici olarak durdurulabilir.", "TCMB, üyelik için sorumluluk sigortası yaptırmak zorundadır.", "TCMB, MKK'ya değil EKK'ya üye olur."],
       d: 1,
       a: "TCMB'ye talebi üzerine **özel üyelik** statüsü verilir. Yönetmeliğin yükümlülük, **disiplin cezası**, geçici durdurma, iptal, gözetim ve denetim hükümleri **TCMB'ye uygulanmaz**.",
       k: "1012 resmi not s. 10"
@@ -196,7 +196,7 @@ Bu durumda kayıtlar üzerinde işlem yetkisini **MKK** ya da MKK'nın belirleyi
     },
     {
       s: "MKK'nın tek sunucu olduğu temel hizmetlerin ücretleri nasıl belirlenir?",
-      c: ["MKK Yönetim Kurulu kararıyla belirlenir; SPK onayı gerekir.", "MKK Genel Müdürü belirler.", "MKK Yönetim Kurulu belirler ve SPK'nın bilgisine sunulur.", "SPK doğrudan belirler.", "Serbest piyasada oluşur."],
+      c: ["MKK Yönetim Kurulu kararıyla belirlenir; SPK onayı gerekir.", "MKK Genel Müdürü belirler.", "MKK Yönetim Kurulu belirler ve karar yalnızca SPK'nın bilgisine sunulur.", "SPK doğrudan belirler.", "Serbest piyasada oluşur."],
       d: 0,
       a: "MKK'nın **tek sunucu** olduğu temel hizmetlerde ücret Yönetim Kurulu kararıyla belirlenir ve **SPK onayı** gerekir (EKK ile ilgiliyse Ticaret Bakanlığı onayı). Zorunlu olmayan temel hizmetlerde yalnızca SPK'nın bilgisine sunulur.",
       k: "1012 resmi not s. 11"

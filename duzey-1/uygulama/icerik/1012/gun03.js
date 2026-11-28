@@ -126,7 +126,7 @@ BİAŞ'ta işlem gören paylar, **DİBS**, geçici makbuzlar, **rüçhan haklar�
   sorular: [
     {
       s: "Kaydileştirilmesine karar verilen ancak MKK'ya teslim edilmeyen basılı sermaye piyasası araçlarıyla ilgili hangisi doğrudur?",
-      c: ["Kaydileştirme kararından sonra da borsada işlem görmeye devam eder.", "Hak sahibi başvurmasa bile kendiliğinden kaydi hâle gelir.", "Borsada işlem göremez; aracı kurumlar alım-satımına aracılık edemez.", "Tezgâhüstü piyasada, noter onayıyla işlem görebilir.", "Hak sahibine ait olmaktan çıkar ve Hazineye devredilir."],
+      c: ["Kaydileştirme kararından sonra da basılı hâliyle borsada işlem görmeye devam eder.", "Hak sahibi başvurmasa bile kendiliğinden kaydi hâle gelir.", "Borsada işlem göremez; aracı kurumlar alım-satımına aracılık edemez.", "Tezgâhüstü piyasada, noter onayıyla işlem görebilir.", "Hak sahibine ait olmaktan çıkar ve Hazineye devredilir."],
       d: 2,
       a: "Teslim edilen senetler kendiliğinden hükümsüz olur. **Teslim edilmeyenler** kaydileştirme kararından sonra **borsada işlem göremez** ve aracı kurumlar bunlara **aracılık edemez**.",
       k: "1012 resmi not s. 15"

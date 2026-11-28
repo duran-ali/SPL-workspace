@@ -243,7 +243,7 @@ SPL.deneme("1012", {
     },
     {
       s: "MKT uygulamasında temerrüde düşen üyenin takibinden sağlanan kaynaklar, borçların tasfiyesinden sonra kalırsa **ilk olarak** neye kullanılır?",
-      c: ["Temerrüde düşmeyen üyelerden alınan ilave katkı paylarının iadesine", "Temerrüde düşen üyeye kalan tutarın geri ödenmesine", "Takasbank'ın sermayesine eklenerek kâr payı dağıtımına", "Temerrüde düşmeyen üyelerin yatırılmış katkı paylarının iadesine", "Yatırımcı Tazmin Merkezi'ne aktarılarak yatırımcılara ödenmesine"],
+      c: ["Temerrüde düşmeyen üyelerden alınan ilave katkı paylarının iadesine", "Temerrüde düşen üyeye kalan tutarın geri ödenmesine", "Takasbank'ın sermayesine eklenerek kâr payı dağıtımına", "Temerrüde düşmeyen üyelerin garanti fonuna yatırılmış katkı paylarının iadesine", "Yatırımcı Tazmin Merkezi'ne aktarılarak yatırımcılara ödenmesine"],
       d: 0,
       a: "Kalan kaynaklar önce temerrüde düşmemiş üyelerden alınan **ilave garanti fonu katkı paylarının**, sonra yatırılmış katkı paylarının **oransal** iadesinde kullanılır. Tüm asli ve fer'i yükümlülükler tasfiye edilmeden **mütemerride hiçbir ödeme veya iade yapılamaz**.",
       k: "1012 resmi not s. 48"
@@ -334,7 +334,7 @@ SPL.deneme("1012", {
     },
     {
       s: "VİOP'ta **işlem öncesi risk yönetimi** katmanında teminat eksiği olan hesaplar için hangisi geçerlidir?",
-      c: ["Bu hesaplar üzerinden pozisyon artırıcı emir iletimine izin verilmez.", "Bu hesaplar üzerinden her türlü emir iletimi serbesttir.", "Hesaplardaki tüm açık pozisyonlar anında re'sen kapatılır.", "Bu hesaplara Takasbank otomatik olarak teminat kredisi tanımlar.", "Hesaplar ancak Kurul onayıyla yeniden işleme açılır."],
+      c: ["Bu hesaplar üzerinden pozisyon artırıcı emir iletimine izin verilmez.", "Bu hesaplar üzerinden her türlü emir iletimi serbesttir.", "Hesaplardaki tüm açık pozisyonlar anında re'sen kapatılır.", "Bu hesaplara Takasbank eksik tutar kadar otomatik olarak teminat kredisi tanımlar.", "Hesaplar ancak Kurul onayıyla yeniden işleme açılır."],
       d: 0,
       a: "VİOP'ta işlem öncesi, işlem anı ve işlem sonrası olmak üzere **üç katmanlı** risk yönetimi uygulanır. İşlem öncesi parametreler asgari 1 yıllık veri ve %99,50 güven düzeyiyle belirlenir. Bu katmana esas **teminat eksiği olan hesaplardan pozisyon artırıcı emir iletilemez**; denge PTRM ara yüzünden izlenir.",
       k: "1012 resmi not s. 134"

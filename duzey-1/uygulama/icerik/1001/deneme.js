@@ -270,7 +270,7 @@ SPL.deneme("1001", {
     },
     {
       s: "Kurumsal yönetimde menfaat sahiplerinin **iç ve dış** aktörler olarak ayrılmasıyla ilgili hangisi doğrudur?",
-      c: ["Şirket çalışanları şirket içi, müşteriler ise şirket dışı menfaat sahibidir.", "Müşteriler şirket içi, çalışanlar ise şirket dışı menfaat sahibidir.", "Yalnızca pay sahipleri menfaat sahibi sayılır; diğerleri kapsam dışındadır.", "Devlet ve toplum menfaat sahibi kavramına girmez.", "Rakip şirketler şirket içi menfaat sahibi olarak kabul edilir."],
+      c: ["Şirket çalışanları şirket içi, müşteriler ise şirket dışı menfaat sahibidir.", "Müşteriler şirket içi, çalışanlar ise şirket dışı menfaat sahibidir.", "Yalnızca pay sahipleri menfaat sahibi sayılır; diğer tüm taraflar kapsam dışındadır.", "Devlet ve toplum menfaat sahibi kavramına girmez.", "Rakip şirketler şirket içi menfaat sahibi olarak kabul edilir."],
       d: 0,
       a: "Menfaat sahipleri şirket faaliyetleriyle doğrudan veya dolaylı ilişkisi olan herkesi kapsar (yöneticiler, pay sahipleri, çalışanlar, müşteriler, tedarikçiler, rakipler, toplum, devlet). Bunlar **iç** ve **dış** aktörler olarak ayrılabilir: **çalışanlar şirket içi**, **müşteriler şirket dışı** menfaat sahibidir.",
       k: "1001 resmi not s. 78"
@@ -298,7 +298,7 @@ SPL.deneme("1001", {
     },
     {
       s: "Kurumsal Yönetim Tebliği'ne göre **bankalarda** bağımsız yönetim kurulu üyeleriyle ilgili hangisi doğrudur?",
-      c: ["En az üç bağımsız üye bulunur; denetim komitesi üyeleri bağımsız üye kabul edilir.", "Bağımsız üye sayısı her durumda yönetim kurulu üye sayısının yarısı kadardır.", "Bankalarda bağımsız yönetim kurulu üyesi bulunması zorunlu tutulmamıştır.", "En az iki bağımsız üye bulunur; denetim komitesi üyeleri bağımsız sayılmaz.", "Bankaların bağımsız yönetim kurulu üyelerini Kurul resen atar ve görevden alır."],
+      c: ["En az üç bağımsız üye bulunur; denetim komitesi üyeleri bağımsız üye kabul edilir.", "Bağımsız üye sayısı her durumda yönetim kurulu üye sayısının yarısı kadardır.", "Bankalarda bağımsız yönetim kurulu üyesi bulunması zorunlu tutulmamıştır.", "En az iki bağımsız üye bulunur; denetim komitesi üyeleri bağımsız sayılmaz.", "Bankaların bağımsız yönetim kurulu üyelerini BDDK'nın görüşüyle Kurul resen atar ve görevden alır."],
       d: 0,
       a: "Bankalarda bağımsız yönetim kurulu üye sayısı **üçten az olmamak kaydıyla** bankanın ihtiyarındadır. Denetim komitesi üyeliğine görevlendirilen yönetim kurulu üyeleri **bağımsız üye kabul edilir** ve bunlarda ilke 4.3.6'daki nitelikler aranmaz.",
       k: "1001 resmi not s. 93"

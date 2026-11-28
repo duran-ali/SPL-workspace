@@ -16,7 +16,7 @@ Level 3 has 12 courses (e-LS exam guide, section 3). Nine of them are the Level 
 |---|---|---|
 | 1008 | Genel Ekonomi (General Economics) | **Ready:** 26 days, 208 mini-test questions, 25-question end-of-course test, 50 mock exam questions |
 | 1009 | Temel Finans Matematiği ve Değerleme Yöntemleri (Basic Financial Mathematics and Valuation Methods) | Coming |
-| – | Kurumlarda ve Sermaye Piyasasında Vergilendirme (Taxation of Companies and Capital Markets) | Coming (course code not confirmed yet) |
+| 1013 | Kurumlarda ve Sermaye Piyasasında Vergilendirme (Taxation of Companies and Capital Markets) | Coming |
 | 1002, 1004, 1006, 1007, 1010, 1016 | Level 2 courses | Shared with Level 2 |
 | 1003, 1005, 1012 | Level 1 courses | Shared with Levels 1 and 2 |
 
@@ -32,7 +32,7 @@ A few points conflict within the 1008 note. They are not tested, and the day sho
 
 ## Question review (November 2026)
 The 283 questions of course 1008 were checked the same way as Levels 1 and 2 (`node ../araclar/kontrol.js 1008`, `node ../araclar/benzer.js 1008`):
-- Where options are shuffled, the correct option is the longest one in about 26% of questions, and in no question is it clearly longer than the others (1.3× or more).
+- Where options are shuffled, the correct option is the longest one in about 22% of questions (ties for longest count as shared, so a set with no length cue scores the 20% chance rate), and in no question is it clearly longer than the others (1.3× or more).
 - Correct answers are spread across A–E (57/57/57/55/57).
 - End-of-course and mock exam questions were screened for similarity against the daily questions.
 

@@ -275,7 +275,7 @@ Bu hususlar **alım satım aracılığı çerçeve sözleşmesinde** yer alır.
     },
     {
       s: "Sermaye piyasası aracı ödünç işlemlerinde ödünç alanın vereceği özkaynakla ilgili hangisi doğrudur?",
-      c: ["Cari değerin en az %50'si olmalıdır; %35'in altına düşerse 2 iş günü içinde tamamlanır.", "En az %100'ü olmalıdır; altına düşerse aynı gün bildirim yapılır ve aynı gün tamamlanır.", "Ödünç işlemlerinde özkaynak verilmesi zorunlu değildir; taraflar serbesttir.", "Cari değerin en az %75'i olmalıdır; tamamlama 5 iş günü içinde yapılır.", "Özkaynak oranını Takasbank belirler; taraflar serbestçe belirleyemez."],
+      c: ["Cari değerin en az %50'si olmalıdır; %35'in altına düşerse 2 iş günü içinde tamamlanır.", "En az %100'ü olmalıdır; altına düşerse aynı gün bildirim yapılır ve aynı gün tamamlanır.", "Ödünç işlemlerinde özkaynak verilmesi zorunlu değildir; teminatı ve oranını taraflar serbestçe belirler.", "Cari değerin en az %75'i olmalıdır; tamamlama 5 iş günü içinde yapılır.", "Özkaynak oranını Takasbank belirler; taraflar serbestçe belirleyemez."],
       d: 1,
       a: "Ödünç alan, araçların cari değerinin **%100'ünden az olmamak** üzere **serbestçe** belirlenen özkaynağı verir. Özkaynak %100'ün altına düşerse **aynı gün** yazılı bildirim yapılır ve özkaynak **bildirimin alındığı gün** tamamlanır.",
       k: "1005 resmi not s. 107"

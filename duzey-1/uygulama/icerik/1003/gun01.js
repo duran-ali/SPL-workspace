@@ -190,7 +190,7 @@ Bu nedenle fiili dolaşımdaki pay miktarı genellikle tedavüldeki paylardan **
   sorular: [
     {
       s: "Anonim şirketlerde pay sahiplerinin sorumluluğuyla ilgili hangisi doğrudur?",
-      c: ["Pay sahipleri şirket borçlarından tüm kişisel malvarlıklarıyla sınırsız sorumludur.", "Pay sahiplerinin şirkete karşı tek borcu taahhüt ettikleri sermaye payını ödemektir.", "Pay sahipleri şirketin vergi borçlarından her durumda kişisel olarak sorumludur.", "Şirket iflas ederse pay sahiplerinin kişisel malvarlığına her zaman başvurulabilir.", "Pay sahipleri şirket malvarlığı üzerinde doğrudan mülkiyet hakkına sahiptir."],
+      c: ["Pay sahipleri şirket borçlarından tüm kişisel malvarlıklarıyla sınırsız sorumludur.", "Pay sahiplerinin şirkete karşı tek borcu taahhüt ettikleri sermaye payını ödemektir.", "Pay sahipleri şirketin vergi borçlarından her durumda kişisel olarak sorumludur.", "Şirket iflas ederse pay sahiplerinin kişisel malvarlığına her zaman başvurulabilir.", "Pay sahipleri şirket malvarlığı üzerinde payları oranında doğrudan mülkiyet hakkına sahiptir."],
       d: 1,
       a: "Pay sahipleri şirket borçlarından alacaklılara karşı **sorumlu değildir**; tek borçları **taahhüt ettikleri sermaye payını** ödemektir. Pay sahipliği şirket malvarlığı üzerinde doğrudan mülkiyet hakkı vermez.",
       k: "1003 resmi not s. 2"

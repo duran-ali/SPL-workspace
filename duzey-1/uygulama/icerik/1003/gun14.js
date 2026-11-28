@@ -190,7 +190,7 @@ Yatırım fonu şu unsurları taşıyan bir **mal varlığıdır**:
     },
     {
       s: "Para piyasası fonlarıyla ilgili hangisi doğrudur?",
-      c: ["Portföyün ağırlıklı ortalama vadesi 25–90 gün aralığında olmalıdır.", "Portföye alınacak tek bir varlığın vadesi en fazla 184 gün olabilir.", "Vadesi belirsiz varlıklara %20'ye kadar yatırım yapabilir.", "Tek bir bankada fon değerinin %10'una kadar mevduat tutabilir.", "TEFAS'ta işlem görmesi zorunludur."],
+      c: ["Portföyün ağırlıklı ortalama vadesi 25–90 gün aralığında olmalıdır.", "Portföye alınacak tek bir varlığın vadesi en fazla 184 gün olabilir.", "Vadesi belirsiz varlıklara %20'ye kadar yatırım yapabilir.", "Konvansiyonel fonlarda tek bir bankada fon değerinin %10'una kadar mevduat tutabilir.", "TEFAS'ta işlem görmesi zorunludur."],
       d: 1,
       a: "PPF'de ağırlıklı ortalama vade en fazla **45 gün**, tek varlığın vadesi en fazla **184 gün**dür. Vadesi belirsiz varlık **yasaktır**. Tek banka sınırı **%6**'dır ve TEFAS'ta işlem görmesi zorunlu değildir.",
       k: "1003 resmi not s. 138–139"

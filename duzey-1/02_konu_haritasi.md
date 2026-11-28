@@ -27,11 +27,12 @@ https://spl.com.tr/sinav-konulari-ve-alt-konu-basliklari/
   - 1.3.2. Sermaye Piyasası Çalışanları Etik İlkeleri ve Davranış Kuralları
 
 ## 2. Sermaye Piyasası Araçları 1 (1003)
-- 2.1. Paylar ve Pay Benzeri Menkul Kıymetler (Kavramsal Çerçeve ve Pay Tebliği VII-128.1)
-- 2.2. Borçlanma Araçları (Kavramsal Çerçeve, Borçlanma Araçları Tebliği VII-128.8 ve Borçlanma Aracı Sahipleri Kurulu Tebliği II-31/A.1)
-- 2.3. Yatırım Fonu Katılma Payları (Kavramsal Çerçeve ve Yatırım Fonlarına İlişkin Esaslar Tebliği III-52.1)
-- 2.4. Türev Araçlar
-- 2.5. Kamu Borçlanma Araçları
+Resmi notun (15.10.2026'dan itibaren geçerli) "Sınav Alt Konu Başlıkları" sayfasına göre:
+- 2.1. Pay (Temel Düzenlemeler, Ürün ve Piyasa Bilgisi)
+- 2.2. Borçlanma Araçları (Temel Düzenlemeler, Ürün ve Piyasa Bilgisi)
+- 2.3. Yatırım Fonu Katılma Payları (Temel Düzenlemeler, Ürün ve Piyasa Bilgisi)
+- 2.4. Türev Araçlar (Temel Düzenlemeler, Ürün ve Piyasa Bilgisi)
+- 2.5. Gelir Vergisi Kanunu Geçici 67'nci Madde Uygulaması
 
 ## 3. Yatırım Kuruluşları (1005)
 - 3.1. Yatırım Hizmetleri ve Faaliyetleri ile Yan Hizmetlere İlişkin Esaslar Hakkında Tebliğ III-37.1

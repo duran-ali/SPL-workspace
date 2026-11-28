@@ -11,7 +11,7 @@ SPL.gun("1003", 7, {
 ---
 
 ## 1. Riskli pazarlarda risk bildirimi
-Alt Pazar, Yakın İzleme Pazarı (YİP) ve Pay Piyasası Öncesi İşlem Platformu (PÖİP) payları daha risklidir. Bu yüzden aracı kurumlar müşteriyi ayrıca uyarır:
+Alt Pazar, Yakın İzleme Pazarı (YİP) ve Piyasa Öncesi İşlem Platformu (PÖİP) payları daha risklidir. Bu yüzden aracı kurumlar müşteriyi ayrıca uyarır:
 - Müşterinin bu paylarda **ilk işleminden önce**, bu pazarlardaki riskleri anladığına dair bir **beyan** alınır. Beyan **yazılı, sözlü ya da elektronik** ortamda alınabilir (III-45.1 sayılı Tebliğ).
 - İnternetten gelen **her alım emrinden önce** risk metni ekranda gösterilir. Telefonla verilen emirlerde müşteriye **hatırlatma** yapılır.
 - Müşteriye **limit emir** kullanması tavsiye edilir.
@@ -174,11 +174,11 @@ Aşağıdaki kriterler **sırayla** uygulanır; bir kriter tek fiyat verirse son
 `,
   sorular: [
     {
-      s: "Borsa İstanbul'un 2020/20 sayılı duyurusu dikkate alındığında, **Ana Pazar'da** işlem gören bir payın günlük fiyat marjı ne kadardır?",
-      c: ["±%10", "±%15", "±%20", "±%25", "±%50"],
-      d: 0,
-      a: "Duyuruyla Yıldız ve Ana Pazar'da marj, ikinci bir duyuruya kadar **±%10**'a düşürülmüştür. Temel düzenlemede marj Yıldız ±%20, Ana ±%15, Alt Pazar, YİP ve PÖİP ±%10'dur. Rüçhan hakkı kuponlarında marj ±%50'dir.",
-      k: "1003 resmi not s. 65"
+      s: "Alt Pazar, YİP veya PÖİP'te işlem gören paylarda müşterinin risk konusunda bilgilendirilmesiyle ilgili hangisi doğrudur?",
+      c: ["Beyan yalnızca yazılı alınabilir; sözlü ya da elektronik ortamda alınan beyan geçersizdir.", "İnternetten verilen her alım emrinden önce bilgilendirme metni müşteriye yeniden gösterilir.", "Beyan ilk işlemden sonra alınır ve sonraki emirlerde ayrıca bir bilgilendirme yapılmaz.", "Telefonla verilen her alım emrinde metnin tamamının müşteriye okunması zorunludur.", "Beyan yalnızca müşterinin bu pazarlardaki ilk satım emrinden önce alınması gereken bir belgedir."],
+      d: 1,
+      a: "Müşteriden **ilk işlemden önce** bilgilendirme metnini okuyup anladığına dair beyan alınır; beyan **yazılı, sözlü veya elektronik** olabilir. Yükümlülük sonra da sürer: **internetten her alım emri öncesinde** metin yeniden gösterilir, **telefonla** verilen alım emirlerinde metnin tamamı okunmadan **hatırlatma** yapılır.",
+      k: "1003 resmi not s. 63"
     },
     {
       s: "Fiyat adımıyla ilgili hangisi doğrudur?",

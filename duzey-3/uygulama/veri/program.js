@@ -73,7 +73,7 @@
       ortak("1003"),
       ortak("1005"),
       ortak("1012")
-      // Kurumlarda ve Sermaye Piyasasında Vergilendirme: ders kodu belirlenince eklenecek.
+      // 1013 Kurumlarda ve Sermaye Piyasasında Vergilendirme: içerik yazılınca eklenecek.
     ]
   };
 })();

@@ -39,7 +39,7 @@ Shared courses are not copied: the Level 2 app loads their plan and content from
 
 ## Question review (November 2026)
 The 371 questions of course 1002, the 347 questions of course 1004, the 379 questions of course 1006, the 307 questions of course 1007, the 291 questions of course 1010 and the 411 questions of course 1016 were checked the same way as Level 1:
-- Where options are shuffled, the correct option is the longest one in about 30–35% of questions, and in no question is it clearly longer than the others (1.3× or more).
+- Where options are shuffled, the correct option is the longest one in 14–25% of questions (ties for longest count as shared, so a set with no length cue scores the 20% chance rate), and in no question is it clearly longer than the others (1.3× or more).
 - Where option order is fixed (numeric options), correct answers are spread across A–E.
 - End-of-course and mock exam questions were screened for similarity against the daily questions.
 

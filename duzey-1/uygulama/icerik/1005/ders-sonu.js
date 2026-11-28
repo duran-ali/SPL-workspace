@@ -33,7 +33,7 @@ SPL.dersSonu("1005", {
     },
     {
       s: "Yerindelik testi sonucunda bir sermaye piyasası aracının müşteriye uygun olmadığı anlaşılmıştır. Bu durumla ilgili hangisi doğrudur?",
-      c: ["Müşteri, riskleri kabul ettiğini yazılı olarak bildirirse o araçla ilgili danışmanlık hizmeti verilebilir.", "Kurum müşteriyi uyarır; müşteri ısrar ederse hizmet verip vermemekte serbesttir.", "O araçla danışmanlık veya portföy yöneticiliği müşteri istese bile sunulamaz; uyumlu araçlarla sunulabilir.", "Bu müşteriye hiçbir araçla yatırım danışmanlığı hizmeti verilemez.", "Kurum, müşteriyi profesyonel müşteri olarak yeniden sınıflandırmak zorundadır."],
+      c: ["Müşteri, riskleri anlayıp kabul ettiğini yazılı olarak bildirirse o araçla ilgili danışmanlık hizmeti verilebilir.", "Kurum müşteriyi uyarır; müşteri ısrar ederse hizmet verip vermemekte serbesttir.", "O araçla danışmanlık veya portföy yöneticiliği müşteri istese bile sunulamaz; uyumlu araçlarla sunulabilir.", "Bu müşteriye hiçbir araçla yatırım danışmanlığı hizmeti verilemez.", "Kurum, müşteriyi profesyonel müşteri olarak yeniden sınıflandırmak zorundadır."],
       d: 2,
       a: "Hizmet, yerindelik testinin sonucuna **uygun** sunulmak zorundadır. Rehber'e göre bu kural **araç bazında** anlaşılır: uygun olmayan araçla hizmet verilemez, ama testle uyumlu araçlarla hizmet verilebilir. \"Uyarı + müşteri ısrarı = kurum serbest\" kuralı **uygunluk testine** aittir.",
       k: "1005 resmi not s. 25, 63"
