@@ -110,6 +110,38 @@
     var havuz = dersHavuzu(kod).concat(denemeHavuzu(kod));
     return havuz.filter(function (q) { return q.id === id; })[0];
   }
+  // ---------- Hata bildirimi (GitHub Issues) ----------
+  // Opens a prefilled issue on the project's GitHub page; nothing is sent until the user submits it there.
+  var DEPO = "https://github.com/duran-ali/SPL-workspace";
+  function hataAdresi(baslik, govde) {
+    return DEPO + "/issues/new?title=" + encodeURIComponent(baslik) + "&body=" + encodeURIComponent(govde);
+  }
+  var SORUN_SORUSU = "\n\n**Sorun nedir?**\n(Ne yanlış, doğrusu ne olmalı? Biliyorsan resmi nottaki sayfayı da yaz.)\n";
+  // Soru kimliği: <kod>-g<gün>-<sıra> (mini test), <kod>-s-<sıra> (ders sonu), <kod>-d-<sıra> (deneme havuzu).
+  function soruYeri(id) {
+    var p = String(id || "").split("-"), d = ders(p[0]), ad = d ? p[0] + " " + d.ad : p[0];
+    var sira = (+p[p.length - 1] + 1) + ". soru";
+    if (/^g\d+$/.test(p[1] || "")) return ad + " · " + p[1].slice(1) + ". gün · mini test, " + sira;
+    if (p[1] === "s") return ad + " · ders sonu testi, " + sira;
+    if (p[1] === "d") return ad + " · deneme havuzu, " + sira;
+    return ad;
+  }
+  function soruHataLinki(q) {
+    if (!q || !q.id) return "";
+    var yer = soruYeri(q.id);
+    var bas = String(q.s || "").replace(/\s+/g, " ").trim();
+    if (bas.length > 200) bas = bas.slice(0, 200) + "…";
+    var govde = "**Nerede:** " + document.title + " · " + yer + "\n**Soru kimliği:** `" + q.id + "`\n" +
+      (q.k ? "**Kaynak:** " + q.k + "\n" : "") + "**Sorunun başı:** " + bas +
+      "\n\n_Şıklar uygulamada karıştırılır; şıktan söz ederken harfini değil metnini yaz._" + SORUN_SORUSU;
+    return "<p class=\"kucuk\"><a class=\"hata-bildir\" target=\"_blank\" rel=\"noopener\" href=\"" + kac(hataAdresi("Hata: " + yer, govde)) + "\">Bu soruda hata mı var? Hata bildir ↗</a></p>";
+  }
+  function okumaHataLinki(d, g) {
+    var yer = d.kod + " " + d.ad + " · " + g.no + ". gün okuması (" + g.baslik + ")";
+    var govde = "**Nerede:** " + document.title + " · " + yer + "\n**Resmi not:** s. " + g.sayfa[0] + "–" + g.sayfa[1] + SORUN_SORUSU;
+    return "<p class=\"kucuk soluk\"><a class=\"hata-bildir\" target=\"_blank\" rel=\"noopener\" href=\"" + kac(hataAdresi("Hata: " + yer, govde)) + "\">Bu okumada hata mı gördün? Hata bildir ↗</a></p>";
+  }
+
   function cubuk(oran) { return "<div class=\"cubuk\"><span style=\"width:" + Math.round(oran * 100) + "%\"></span></div>"; }
 
   // ---------- Sayfalar ----------
@@ -257,7 +289,7 @@
     h += calismaSorulariKarti(kod, no);
     h += "<div class=\"okuma-son\"><a class=\"dugme\" href=\"#/test/" + kod + "/" + no + "\">" + (tamam ? "Mini testi tekrar çöz →" : "Okumayı bitirdim, mini teste geç →") + "</a>";
     if (tamam) h += "<br><button class=\"dugme ikincil\" id=\"buradan\">Bu günden itibaren yeniden başla</button>";
-    h += "</div>" + gunGezinme(d, no);
+    h += "</div>" + okumaHataLinki(d, g) + gunGezinme(d, no);
     goster(h);
     if (tamam) $("#buradan").addEventListener("click", function () {
       if (!confirm(no + ". gün ve sonrasındaki günlerin ilerlemesi silinecek; çalışmaya " + no + ". günden devam edeceksin. Onaylıyor musun?")) return;
@@ -295,7 +327,7 @@
       var a = $(".aciklama", kok);
       a.hidden = false;
       a.innerHTML = "<p class=\"" + (ok ? "ok" : "hata") + "\">" + (ok ? "Doğru!" : "Yanlış. Doğru cevap: " + HARF[q.d]) + "</p>" +
-        (q.a ? window.mdHtml(q.a) : "") + (q.k ? "<p class=\"kucuk soluk\">Kaynak: " + kac(q.k) + "</p>" : "") +
+        (q.a ? window.mdHtml(q.a) : "") + (q.k ? "<p class=\"kucuk soluk\">Kaynak: " + kac(q.k) + "</p>" : "") + soruHataLinki(q) +
         "<button class=\"dugme\" id=\"sonraki\">" + (i + 1 < sorular.length ? "Sonraki soru →" : "Sonucu gör") + "</button>";
       $("#sonraki").addEventListener("click", function () { i++; if (i < sorular.length) ciz(); else son(); });
       $("#sonraki").focus();
@@ -307,7 +339,7 @@
       if (yanlis.length) {
         h += "<h2 class=\"bolum-baslik\">Yanlış yaptıkların</h2><p class=\"kucuk\">Bunlar yanlış defterine eklendi.</p>";
         yanlis.forEach(function (q) {
-          h += "<div class=\"kart\"><div class=\"soru-metin\">" + window.mdHtml(q.s) + "</div><p><b>Doğru cevap: " + HARF[q.d] + ")</b> " + window.mdSatir(q.c[q.d]) + "</p>" + (q.a ? window.mdHtml(q.a) : "") + "</div>";
+          h += "<div class=\"kart\"><div class=\"soru-metin\">" + window.mdHtml(q.s) + "</div><p><b>Doğru cevap: " + HARF[q.d] + ")</b> " + window.mdSatir(q.c[q.d]) + "</p>" + (q.a ? window.mdHtml(q.a) : "") + soruHataLinki(q) + "</div>";
         });
       }
       goster(h);
@@ -402,7 +434,7 @@
         h += "<details class=\"kart cevap " + (ok ? "ok" : "hata") + "\"><summary><b>" + (k + 1) + ".</b> " + (ok ? "Doğru" : cevap[k] == null ? "Boş" : "Yanlış (" + HARF[cevap[k]] + ")") + " · doğru: " + HARF[q.d] + "</summary>";
         h += "<div class=\"soru-metin\">" + window.mdHtml(q.s) + "</div><ol class=\"secenekler sabit\">" + q.c.map(function (c, j) {
           return "<li class=\"" + (j === q.d ? "dogru" : j === cevap[k] ? "yanlis" : "") + "\"><b>" + HARF[j] + ")</b> " + window.mdSatir(c) + "</li>";
-        }).join("") + "</ol>" + (q.a ? window.mdHtml(q.a) : "") + (q.k ? "<p class=\"kucuk soluk\">Kaynak: " + kac(q.k) + "</p>" : "") + "</details>";
+        }).join("") + "</ol>" + (q.a ? window.mdHtml(q.a) : "") + (q.k ? "<p class=\"kucuk soluk\">Kaynak: " + kac(q.k) + "</p>" : "") + soruHataLinki(q) + "</details>";
       });
       goster(h);
     }
@@ -513,8 +545,9 @@
   function ayarlarSayfasi() {
     var h = "<a class=\"geri\" href=\"#/\">← Ana sayfa</a><h1>Ayarlar</h1>";
     h += "<div class=\"kart\"><label class=\"anahtar\"><input type=\"checkbox\" id=\"onizleme\"" + (K.onizleme ? " checked" : "") + "> Önizleme modu (tüm günleri, testleri ve denemeyi kilitsiz aç)</label></div>";
-    h += "<div class=\"kart\"><h3>İlerleme yedeği</h3><p class=\"kucuk\">İlerlemen bu tarayıcıda saklanır. Tarayıcı verilerini silersen kaybolur; ara sıra yedek al.</p>";
-    h += "<div class=\"dugmeler\"><button class=\"dugme\" id=\"disa\">Yedeği indir</button><label class=\"dugme ikincil\">Yedekten yükle<input type=\"file\" id=\"ice\" accept=\".json\" hidden></label>";
+    h += "<div class=\"kart\"><h3>İlerleme yedeği</h3><p class=\"kucuk\">İlerlemen yalnızca bu cihazda, bu tarayıcıda saklanır; hiçbir yere gönderilmez. Tarayıcı verilerini silersen kaybolur.</p>";
+    h += "<p class=\"kucuk soluk\">Cihaz veya tarayıcı değiştirirken: burada <b>dışa aktar</b> (bir .json dosyası iner), dosyayı yeni cihaza taşı ve orada Ayarlar'dan <b>içe aktar</b>. Ara sıra yedek almak da iyi olur.</p>";
+    h += "<div class=\"dugmeler\"><button class=\"dugme\" id=\"disa\">İlerlemeyi dışa aktar</button><label class=\"dugme ikincil\" tabindex=\"0\" id=\"ice-etiket\">İlerlemeyi içe aktar<input type=\"file\" id=\"ice\" accept=\".json,application/json\" hidden></label>";
     h += "</div></div>";
     h += "<div class=\"kart\"><h3>Eğitimi başa sar</h3><p class=\"kucuk\">Tüm derslerin günleri, ders sonu testleri, genel denemeler ve yanlış defteri silinir; eğitim en baştan başlar. Önce yedek almanı öneririm.</p>";
     h += "<button class=\"dugme tehlike\" id=\"sifirla\">Eğitimi başa sar</button></div>";
@@ -522,13 +555,35 @@
     goster(h);
     $("#onizleme").addEventListener("change", function (e) { K.onizleme = e.target.checked; kaydet(); });
     $("#disa").addEventListener("click", function () {
+      // The file names its level so a backup is not loaded into the wrong level by mistake.
+      var yedek = { uygulama: "SPL Workspace", anahtar: ANAHTAR, duzey: document.title, tarih: new Date().toISOString(), ilerleme: K };
       var a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(K, null, 2)], { type: "application/json" }));
-      a.download = "spl-ilerleme-" + bugun() + ".json"; a.click();
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(yedek, null, 2)], { type: "application/json" }));
+      var duzeyNo = (document.title.match(/\d+/) || [""])[0];
+      a.download = "spl-duzey" + duzeyNo + "-ilerleme-" + bugun() + ".json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
     });
+    $("#ice-etiket").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("#ice").click(); } });
     $("#ice").addEventListener("change", function (e) {
-      var f = e.target.files[0]; if (!f) return;
-      f.text().then(function (t) { try { K = Object.assign(bosKayit(), JSON.parse(t)); kaydet(); alert("Yedek yüklendi."); location.hash = "#/"; } catch (err) { alert("Dosya okunamadı."); } });
+      var f = e.target.files[0]; e.target.value = ""; if (!f) return;
+      var okuyucu = new FileReader();
+      okuyucu.onload = function () {
+        var veri;
+        try { veri = JSON.parse(okuyucu.result); } catch (err) { alert("Dosya okunamadı: geçerli bir yedek dosyası değil."); return; }
+        // New backups wrap the record ({ anahtar, ilerleme }); older ones are the bare record.
+        var kayit = veri && veri.ilerleme ? veri.ilerleme : veri;
+        if (!kayit || typeof kayit !== "object" || typeof kayit.gunler !== "object" || kayit.gunler === null) {
+          alert("Dosya okunamadı: içinde ilerleme kaydı yok."); return;
+        }
+        if (veri.anahtar && veri.anahtar !== ANAHTAR &&
+          !confirm("Bu yedek başka bir düzeye ait (" + (veri.duzey || veri.anahtar) + "), sen şu an " + document.title + " sayfasındasın. Yine de yüklensin mi?")) return;
+        if (!confirm("Bu tarayıcıdaki mevcut ilerlemenin yerine yedekteki ilerleme yüklenecek. Onaylıyor musun?")) return;
+        K = Object.assign(bosKayit(), kayit); kaydet();
+        alert("İlerleme içe aktarıldı."); location.hash = "#/";
+      };
+      okuyucu.onerror = function () { alert("Dosya okunamadı."); };
+      okuyucu.readAsText(f);
     });
     $("#sifirla").addEventListener("click", function () {
       if (!confirm("Tüm ilerleme silinecek ve eğitim en baştan başlayacak. Bu geri alınamaz. Onaylıyor musun?")) return;
@@ -573,8 +628,21 @@
   }
 
   // ---------- İçerik dosyalarını yükle ----------
+  // Always-visible disclaimer under every page.
+  function altBilgi() {
+    var f = document.createElement("footer");
+    f.className = "alt-bilgi";
+    f.innerHTML = "<p><b>Resmî değildir.</b> Bu uygulamanın SPL, SPK veya Borsa İstanbul ile hiçbir bağlantısı yoktur. " +
+      "İçerik, SPL'nin çalışma notlarından yapay zekâ yardımıyla hazırlanmıştır ve hata içerebilir; sınava hazırlanırken SPL'nin güncel resmî çalışma notlarını esas al.</p>" +
+      "<p><a target=\"_blank\" rel=\"noopener\" href=\"" + kac(hataAdresi("Hata: " + document.title, "**Nerede:** " + document.title + SORUN_SORUSU)) + "\">Hata bildir ↗</a> · " +
+      "<a target=\"_blank\" rel=\"noopener\" href=\"" + DEPO + "/blob/main/LICENSE.md\">Lisans</a> · " +
+      "<a target=\"_blank\" rel=\"noopener\" href=\"" + DEPO + "\">GitHub</a> · İlerlemen yalnızca bu tarayıcıda saklanır.</p>";
+    kok.parentNode.insertBefore(f, kok.nextSibling);
+  }
+
   function basla() {
     kok = document.getElementById("uygulama");
+    altBilgi();
     yukle();
     var dosyalar = [];
     P.dersler.forEach(function (d) {

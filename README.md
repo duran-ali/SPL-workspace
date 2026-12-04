@@ -6,6 +6,7 @@ I have decided to create my SPL study module (Sermaye piyasaları lisansı, CFA 
 
 ## Contents
 - [What this is](#what-this-is)
+- [For users](#for-users)
 - [Levels and courses](#levels-and-courses)
 - [Using the app](#using-the-app)
 - [How the project is built](#how-the-project-is-built)
@@ -22,6 +23,11 @@ A free study app for the licensing exams that SPL (Sermaye Piyasası Lisanslama 
 - The study content and the app interface are in **Turkish**, the language of the exam. Documentation (this file, the level READMEs, the landing page) is in English.
 - Every lesson and question points to the page of the official note it comes from ("resmi not s. X").
 - The app is a static web page: no server, account, build step or internet connection is needed.
+
+## For users
+- **Unofficial.** This app is not affiliated with SPL, SPK or Borsa İstanbul. The lessons and questions were written with AI help from SPL's study notes and may contain mistakes. SPL's current official notes are the reference; the app shows this notice at the bottom of every page.
+- **Report a mistake.** After you answer a question, and at the end of each day's lesson, there is a "Hata bildir" link. It opens a new GitHub issue with the course, day and question already filled in; you need a GitHub account to submit it. The "Hata bildir" link at the bottom of every page is for anything else.
+- **Your progress stays on your device.** Nothing is sent anywhere: no account, no analytics, no trackers. Progress lives in your browser's storage, so it is lost if you clear browser data and does not follow you to another device. In Ayarlar, use "İlerlemeyi dışa aktar" to download it as a `.json` file and "İlerlemeyi içe aktar" to load it on another browser or device. Each level has its own record and its own file.
 
 ## Levels and courses
 
@@ -52,9 +58,9 @@ Level 1 has about 860 questions; Level 2 adds about 2,100 in its own six courses
 | Mock exam (Deneme) | Unlocks when all end-of-course tests of the level are done; official scoring: at least 50 in each course and an average of at least 60. Single-course sessions (25 questions in 45 minutes) are also available |
 | Mistake notebook (Yanlışlarım) | Collects wrongly answered questions until you answer them correctly |
 | Preview mode (Ayarlar) | Removes all locks |
-| Backup and restore (Ayarlar) | Moves progress between browsers and devices |
+| Export / import progress (Ayarlar) | Downloads progress as a `.json` file and loads it back, to move it between browsers and devices |
 
-Progress is stored only in the browser you use (`localStorage`). The online and offline versions, different browsers and different devices each keep a separate record; use backup and restore to move it. Level 1 and Level 2 also keep separate records.
+Progress is stored only in the browser you use (`localStorage`). The online and offline versions, different browsers and different devices each keep a separate record; use export and import in Ayarlar to move it. Each level also keeps a separate record.
 
 ## How the project is built
 
