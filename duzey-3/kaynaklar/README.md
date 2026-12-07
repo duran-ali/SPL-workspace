@@ -7,8 +7,10 @@ Source page: https://spl.com.tr/sinav-calisma-notlari/ (version: update of 2026-
 | Save as | Download from |
 |---|---|
 | `calisma-notlari/1008_Genel_Ekonomi.pdf` | https://spl.com.tr/wp-content/uploads/2026/08/1008_MKT_30062026_202608101106.pdf |
+| `calisma-notlari/1009_Temel_Finans_Matematigi_ve_Degerleme_Yontemleri.pdf` | https://spl.com.tr/wp-content/uploads/2026/11/1009_MKT_30062026_202611181036.pdf |
+| `calisma-notlari/1013_Kurumlarda_ve_Sermaye_Piyasasinda_Vergilendirme.pdf` | https://spl.com.tr/wp-content/uploads/2026/07/1013_MKT_30062026_202607141501.pdf |
 
-Courses shared with Level 2 (1002, 1004, 1006, 1007, 1010, 1016) use the PDFs in [`../../duzey-2/kaynaklar/`](../../duzey-2/kaynaklar/README.md); courses shared with Level 1 (1003, 1005, 1012) use those in [`../../duzey-1/kaynaklar/`](../../duzey-1/kaynaklar/README.md). This list grows as new Level 3 courses are added.
+Courses shared with Level 2 (1002, 1004, 1006, 1007, 1010, 1016) use the PDFs in [`../../duzey-2/kaynaklar/`](../../duzey-2/kaynaklar/README.md); courses shared with Level 1 (1003, 1005, 1012) use those in [`../../duzey-1/kaynaklar/`](../../duzey-1/kaynaklar/README.md).
 
 The addresses may change when SPL updates the notes; in that case find the current file on the source page. Page numbers may shift in a different version.
 
