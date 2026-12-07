@@ -75,10 +75,10 @@ SPL.deneme("1002", {
       k: "1002 resmi not s. 105"
     },
     {
-      s: "Kurumsal yönetim ilkelerine göre **7 üyeli** bir yönetim kurulunda en az kaç bağımsız üye bulunmalıdır?",
-      c: ["3", "4", "5", "6", "7"],
-      d: 0,
-      a: "Bağımsız üye sayısı toplam üye sayısının **üçte birinden** az olamaz ve kesirler bir üst tam sayıya yuvarlanır: 7/3 = 2,33 → **3 bağımsız üye**.",
+      s: "Kurumsal yönetim ilkelerine göre yönetim kurulu üyelerinin görevleri sırasındaki **kusurlarıyla** şirkette sebep olacakları zarar hangi bedelle **sigorta** edilir?",
+      c: ["Şirket sermayesinin %10'unu aşan bir bedelle", "Şirket sermayesinin %25'ini aşan bir bedelle", "Şirket sermayesinin %50'sini aşan bir bedelle", "Son yıl net dönem kârının %25'i kadar", "Üyelerin yıllık ücretleri toplamı kadar"],
+      d: 1,
+      a: "İlke 4.2.8: Yönetim kurulu üyelerinin görevleri esnasındaki kusurları ile şirkette sebep olacakları zarar, **şirket sermayesinin %25'ini aşan** bir bedelle sigorta edilir ve bu husus **KAP'ta** açıklanır.",
       k: "1002 resmi not s. 109"
     },
     // --- Yatırım ortaklıkları ---
@@ -183,11 +183,11 @@ SPL.deneme("1002", {
       k: "1002 resmi not s. 228"
     },
     {
-      s: "BYF izahnamesinde satış süresi içinde değişiklik yapılırsa, önceden talepte bulunmuş yatırımcılar taleplerini ne kadar süre içinde geri alabilir?",
-      c: ["24 saat", "2 iş günü", "5 iş günü", "10 iş günü", "30 gün"],
-      d: 1,
-      a: "Değişikliklerin yayımlanmasından önce talepte bulunan yatırımcılar, yayımdan itibaren **2 iş günü** içinde taleplerini geri alabilir; izahnamede bilgi verilmek kaydıyla kurucu bu süreyi uzatabilir.",
-      k: "1002 resmi not s. 229"
+      s: "BYF'lerde **yatırımcı bilgi formunda** yapılacak değişikliklere ilişkin hangisi doğrudur?",
+      c: ["Kurul onayı aranmaz; altı iş günü önce Kurula bildirilmesi gerekir", "Kurul onayı gerekir; onay yedi iş günü içinde verilir", "Kurul onayı gerekir; onaydan sonra TTSG'de ilan edilir", "Kurul onayı aranmaz; yatırımcılara bildirim de gerekmez", "Değişiklik yapılamaz; yeni form için yeniden izin alınır"],
+      d: 0,
+      a: "Yatırımcı bilgi formundaki değişiklikler için **Kurul onayı aranmaz**. Ancak değişikliğin **altı iş günü önce** Kurula bildirilmesi, içtüzük ve izahnameye uygun olması ve değişikliği izleyen iş günü KAP'ta ve kurucunun resmi internet sitesinde ilan edilmesi zorunludur. (İzahnamedeki değişiklikler ise yedi iş günü içinde Kurulca onaylanır.)",
+      k: "1002 resmi not s. 230"
     },
     {
       s: "Unvanında \"katılım fonu\" ibaresi bulunan bir BYF'nin katılma hesaplarına ilişkin sınırı hangisidir?",
@@ -258,7 +258,7 @@ SPL.deneme("1002", {
     {
       s: "GSYO'ların TL ve döviz cinsinden vadeli-vadesiz mevduat ve katılma hesaplarına yatırımı aktif toplamının en fazla ne kadarı olabilir?",
       c: ["%5", "%10", "%15", "%20", "%25"],
-      d: 4,
+      d: 3,
       a: "GSYO'lar TL ve döviz cinsinden mevduat ve katılma hesabına aktif toplamının **azami %20'si** oranında yatırım yapabilir.",
       k: "1002 resmi not s. 282"
     },

@@ -19,7 +19,7 @@ const durak = new Set(("ve ile bir bu için hangisi aşağıdakilerden ilgili do
   "veya kadar olan gibi göre içinde hâlinde halinde").split(" "));
 
 function kelimeler(q) {
-  return new Set((q.s + " " + q.c[q.d]).toLocaleLowerCase("tr").replace(/\*\*/g, "")
+  return new Set((q.s + " " + q.c[q.d]).toLocaleLowerCase("tr").replace(/[*`_]/g, "")
     .split(/[^a-zçğıöşüâîû0-9%]+/).filter(w => w.length > 2 && !durak.has(w)));
 }
 
@@ -37,7 +37,8 @@ for (const d of secilenler(argv)) {
       else if (i === j || (V[j].tur !== "gun" && j < i)) continue;
       let ortak = 0;
       V[i].w.forEach(w => { if (V[j].w.has(w)) ortak++; });
-      const s = ortak / (V[i].w.size + V[j].w.size - ortak);
+      const birlesim = V[i].w.size + V[j].w.size - ortak;
+      const s = birlesim ? ortak / birlesim : 0;
       if (s >= esik) out.push([s, V[i].id, V[j].id]);
     }
   }

@@ -14,7 +14,6 @@
       ortak: d.kok ? "Düzey 1 ve 2 ile ortak" : "Düzey 2 ile ortak"
     });
   }
-  function yakinda(kod, ad, kisa) { return { kod: kod, ad: ad, kisa: kisa, gunler: [] }; }
 
   window.SPL_PROGRAM = {
     surum: "2026-12-07",

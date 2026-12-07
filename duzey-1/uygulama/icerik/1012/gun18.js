@@ -146,6 +146,7 @@ Kursun son günü, tüm piyasaları birleştiren **Takasbank teminat yönetimi**
 `,
   sorular: [
     {
+      sonSabit: true,
       s: "Takasbank'ın MKT hizmeti verdiği piyasalardan hangisinde üyelik teminatı uygulaması **bulunmaz?**",
       c: ["VİOP", "Pay Piyasası", "Borçlanma Araçları Piyasası", "Ödünç Pay Piyasası", "Hepsinde uygulanır"],
       d: 3,

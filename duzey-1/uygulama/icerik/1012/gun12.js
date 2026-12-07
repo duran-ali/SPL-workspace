@@ -170,6 +170,7 @@ Bugün iki piyasanın **risk ve teminat yönetimini** işliyoruz: **Borçlanma A
       k: "1012 resmi not s. 105"
     },
     {
+      sonSabit: true,
       s: "NAT yönteminde verim eğrisindeki bağımsız değişiklikleri ifade eden temel bileşenler arasında hangisi **yer almaz?**",
       c: ["Paralel kayma", "Eğimin değişmesi", "Eğrilik derecesinin değişmesi", "Kur değişimi", "Hepsi temel bileşendir"],
       d: 3,

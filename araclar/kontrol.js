@@ -4,24 +4,73 @@
 //   node araclar/kontrol.js 1016            tek ders / one course
 //   node araclar/kontrol.js 1016 --liste    doğru şıkkın en uzun olduğu soruları da listeler
 //                                           also lists questions whose correct option is the longest
+//   node araclar/kontrol.js 1016 --sayfa    kaynağı (k) günün sayfa aralığı dışında kalan günlük soruları listeler
+//                                           lists daily questions whose source page (k) is outside the day's page range
+// Also checks that program.js and the content files match, and that the shuffle rule in
+// araclar/yukle.js is the same as the one in ortak/js/app.js.
 // Hata (biçim hatası, soru sayısı, belirgin uzun doğru şık) varsa çıkış kodu 1'dir.
 // Exit code 1 if any error (format, question count, clearly longest correct option).
 "use strict";
-const { sabitMi, yukle, sorular, secilenler } = require("./yukle");
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const { KOK, SABIT_SIK, SAYISAL_SIK, sabitMi, yukle, sorular, secilenler } = require("./yukle");
 
 const argv = process.argv.slice(2);
 const liste = argv.includes("--liste");
+const sayfaListe = argv.includes("--sayfa");
+// Statement lists ("Yalnız I", "I ve II") whose order is meaningful; they are not length-checked.
+const ROMA_SIK = /^(Yalnız\s+(I|II|III|IV|V)\b|(I|II|III|IV|V)(\s|,|$))/;
+
+// The app and the tools must use the same shuffle rule.
+const genelHata = [];
+const app = fs.readFileSync(path.join(KOK, "ortak", "js", "app.js"), "utf8");
+for (const [ad, re] of [["SABIT_SIK", SABIT_SIK], ["SAYISAL_SIK", SAYISAL_SIK]]) {
+  const m = app.match(new RegExp("var " + ad + " = /(.*)/;"));
+  if (!m || m[1] !== re.source) genelHata.push(ad + ": araclar/yukle.js ile ortak/js/app.js farklı / differs between the tools and the app");
+}
+
+// Course plans: each level's program.js, loaded in order (Level 2 builds on Level 1, Level 3 on Level 2).
+// A shared course is checked against the plan of the level that owns its files.
+const plan = {};
+{
+  const pencere = {};
+  for (const duzey of fs.readdirSync(KOK).filter(x => /^duzey-\d+$/.test(x)).sort()) {
+    const dosya = path.join(KOK, duzey, "uygulama", "veri", "program.js");
+    if (!fs.existsSync(dosya)) continue;
+    vm.runInNewContext(fs.readFileSync(dosya, "utf8"), { window: pencere, Object });
+    for (const d of pencere.SPL_PROGRAM.dersler) if (!d.kok && !plan[d.kod]) plan[d.kod] = d;
+  }
+}
 const GUN_SORU = 8, SONU_SORU = 25, DENEME_SORU = 50, GUCLU = 1.3;
 // Highest allowed rate (%) of questions whose correct option is the longest; chance is 20%.
 const SINIR = 28;
 
-let toplamHata = 0;
+let toplamHata = genelHata.length;
+genelHata.forEach(h => console.log("HATA  " + h));
 const satirlar = [];
 
 for (const d of secilenler(argv)) {
   const S = yukle(d.klasor);
   const hatalar = S.hatalar.slice();
   const uyari = [];
+
+  // program.js and the files on disk must match: the app loads only days marked hazir: true.
+  const P = plan[d.kod];
+  if (!P) hatalar.push("program.js içinde ders yok / course missing from program.js");
+  else {
+    for (const g of P.gunler) {
+      if (g.hazir && !S.gunler[g.no]) hatalar.push("gün " + g.no + ": hazir: true ama dosya yok / marked ready but no file");
+    }
+    for (const no of Object.keys(S.gunler)) {
+      const g = P.gunler.find(x => x.no === Number(no));
+      if (!g) hatalar.push("gün " + no + ": dosya var ama program.js'te gün yok / file but no day in program.js");
+      else if (!g.hazir) hatalar.push("gün " + no + ": dosya var ama hazir: false (uygulama yüklemez) / file not loaded by the app");
+    }
+    if (!!S.sonu !== !!P.dersSonu) hatalar.push("ders-sonu.js ile program.js'teki dersSonu uyuşmuyor / dersSonu flag mismatch");
+    if (!!S.deneme !== !!P.deneme) hatalar.push("deneme.js ile program.js'teki deneme uyuşmuyor / deneme flag mismatch");
+  }
+  let sayfaDisi = 0;
 
   for (const [no, v] of Object.entries(S.gunler)) {
     if (!v.okuma) hatalar.push("gün " + no + ": okuma yok / no reading");
@@ -41,6 +90,14 @@ for (const d of secilenler(argv)) {
     }
     if (new Set(q.c.map(c => String(c).trim())).size !== 5) hatalar.push(id + ": tekrarlı şık / duplicate option");
     if (!new RegExp("^" + d.kod + " ").test(q.k)) uyari.push(id + ": kaynak '" + q.k + "' ders koduyla başlamıyor");
+    const gm = id.match(/^g(\d+)\./), gun = gm && P && P.gunler.find(x => x.no === Number(gm[1]));
+    if (gun) {
+      const sayfalar = (String(q.k).replace(/^.*?s\.\s*/, "").match(/\d+/g) || []).map(Number);
+      if (sayfalar.some(n => n < gun.sayfa[0] || n > gun.sayfa[1])) {
+        sayfaDisi++;
+        if (sayfaListe) uyari.push(id + ": kaynak " + q.k + " günün aralığı dışında [" + gun.sayfa.join("–") + "]");
+      }
+    }
     dag[q.d]++;
     // Roma rakamlı ve sayısal şıklarda sıra anlamlıdır; uzunluk denetlenmez.
     // "Yalnız ..." veya "Hiçbiri" yüzünden sabit kalan sorular karıştırılmadığı için uzunluk yine denetlenir.
@@ -48,8 +105,8 @@ for (const d of secilenler(argv)) {
     // sets that stay fixed only because of "Yalnız ..."/"Hiçbiri" are still checked.
     if (sabitMi(q)) {
       sabitDag[q.d]++;
-      const anlamliSira = q.sabit || q.c.some(c => /^(I,|I ve|II|III)/.test(String(c).trim())) ||
-        q.c.every(c => /^[\d%]/.test(String(c).trim()));
+      const anlamliSira = q.sabit || q.c.some(c => ROMA_SIK.test(String(c).trim())) ||
+        q.c.every(c => SAYISAL_SIK.test(String(c).trim()));
       if (anlamliSira) continue;
     }
     karisik++;
@@ -65,6 +122,12 @@ for (const d of secilenler(argv)) {
   }
 
   const oran = karisik ? Math.round(100 * enUzun / karisik) : 0;
+  // Fixed-order questions show their answer where it was written: warn when a position is badly under- or over-used.
+  const sabitTop = sabitDag.reduce((a, b) => a + b, 0);
+  if (sabitTop >= 20 && sabitDag.some(n => n < 0.5 * sabitTop / 5 || n > 1.6 * sabitTop / 5)) {
+    uyari.push("sabit sıralı sorularda doğru cevap dağılımı dengesiz / fixed-order answers unevenly spread: " + sabitDag.join("/"));
+  }
+  if (sayfaDisi && !sayfaListe) uyari.push(sayfaDisi + " günlük sorunun kaynağı günün sayfa aralığı dışında (ayrıntı: --sayfa)");
   if (oran > SINIR) hatalar.push("doğru=en uzun oranı %" + oran + " (sınır %" + SINIR + ")");
   toplamHata += hatalar.length;
 

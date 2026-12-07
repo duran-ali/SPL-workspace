@@ -10,7 +10,6 @@
     var d = D1.dersler.filter(function (x) { return x.kod === kod; })[0];
     return Object.assign({}, d, { kok: ORTAK_KOK, ortak: "Düzey 1 ile ortak" });
   }
-  function yakinda(kod, ad, kisa) { return { kod: kod, ad: ad, kisa: kisa, gunler: [] }; }
 
   window.SPL_PROGRAM = {
     surum: "2026-11-21",
@@ -263,8 +262,8 @@
           { no: 7,  bolum: "Muhasebenin Temel Kavramları ve Genel Muhasebe", baslik: "Dönen varlıklar: stoklar (1)", sayfa: [44, 53], hazir: true },
           { no: 8,  bolum: "Muhasebenin Temel Kavramları ve Genel Muhasebe", baslik: "Stoklar (2), gelecek aylara ait giderler ve diğer dönen varlıklar", sayfa: [54, 65], hazir: true },
           { no: 9,  bolum: "Muhasebenin Temel Kavramları ve Genel Muhasebe", baslik: "Duran varlıklar: alacaklar ve mali duran varlıklar", sayfa: [66, 73], hazir: true },
-          { no: 10, bolum: "Muhasebenin Temel Kavramları ve Genel Muhasebe", baslik: "Maddi duran varlıklar ve amortisman", sayfa: [74, 82], hazir: true },
-          { no: 11, bolum: "Muhasebenin Temel Kavramları ve Genel Muhasebe", baslik: "Maddi olmayan ve özel tükenmeye tabi varlıklar, diğer duran varlıklar", sayfa: [83, 91], hazir: true },
+          { no: 10, bolum: "Muhasebenin Temel Kavramları ve Genel Muhasebe", baslik: "Maddi duran varlıklar ve amortisman", sayfa: [74, 86], hazir: true },
+          { no: 11, bolum: "Muhasebenin Temel Kavramları ve Genel Muhasebe", baslik: "Maddi olmayan ve özel tükenmeye tabi varlıklar, diğer duran varlıklar", sayfa: [80, 91], hazir: true },
           { no: 12, bolum: "Muhasebenin Temel Kavramları ve Genel Muhasebe", baslik: "Kısa vadeli yabancı kaynaklar: mali borçlar", sayfa: [92, 101], hazir: true },
           { no: 13, bolum: "Muhasebenin Temel Kavramları ve Genel Muhasebe", baslik: "Kısa vadeli ticari borçlar ve diğer borçlar", sayfa: [102, 112], hazir: true },
           { no: 14, bolum: "Muhasebenin Temel Kavramları ve Genel Muhasebe", baslik: "Alınan avanslar, hakedişler ve ödenecek vergi ve yükümlülükler", sayfa: [113, 121], hazir: true },

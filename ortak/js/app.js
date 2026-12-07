@@ -15,9 +15,20 @@
   // ---------- Kayıt (ilerleme) ----------
   var ANAHTAR = P.anahtar || "spl-ilerleme-v1";
   function bosKayit() { return { gunler: {}, sonu: {}, denemeler: [], yanlislar: {}, onizleme: false }; }
+  // Builds a record from saved or imported data; a missing or wrongly typed field gets its empty default.
+  function duzKayit(ham) {
+    var k = bosKayit();
+    if (!ham || typeof ham !== "object") return k;
+    var nesneMi = function (x) { return !!x && typeof x === "object" && !Array.isArray(x); };
+    ["gunler", "sonu", "yanlislar"].forEach(function (a) { if (nesneMi(ham[a])) k[a] = ham[a]; });
+    Object.keys(k.sonu).forEach(function (kod) { if (!Array.isArray(k.sonu[kod])) delete k.sonu[kod]; });
+    if (Array.isArray(ham.denemeler)) k.denemeler = ham.denemeler.filter(nesneMi);
+    k.onizleme = ham.onizleme === true;
+    return k;
+  }
   var K = bosKayit();
   function yukle() {
-    try { var ham = localStorage.getItem(ANAHTAR); if (ham) K = Object.assign(bosKayit(), JSON.parse(ham)); } catch (e) { }
+    try { var ham = localStorage.getItem(ANAHTAR); if (ham) K = duzKayit(JSON.parse(ham)); } catch (e) { }
   }
   function kaydet() { try { localStorage.setItem(ANAHTAR, JSON.stringify(K)); } catch (e) { } }
 
@@ -28,12 +39,20 @@
   function bugun(d) { d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function tarihYaz(ts) { return new Date(ts).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }); }
   function karistir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  // Şıkları karıştırır; "Yalnız I / I ve II", "Hiçbiri" veya sayısal sıralı şıklar yerinde kalır.
+  // Şıkları karıştırır; öncül listeleri ("Yalnız I", "I ve II", "II, III"), "Hiçbiri" veya sayısal
+  // sıralı şıklar yerinde kalır. Aynı kural araclar/yukle.js içindeki sabitMi'de de var: ikisi birlikte değişmeli.
+  var SABIT_SIK = /^(Yalnız\s+(I|II|III|IV|V)\b|(I|II|III|IV|V)(\s|,|$)|Hiçbiri(?![a-zçğıöşü]))/;
+  var SAYISAL_SIK = /^[-−+]?[\d%]/;
+  function sabitMi(q) {
+    return !!q.sabit || q.c.some(function (c) { return SABIT_SIK.test(String(c).trim()); }) ||
+      q.c.every(function (c) { return SAYISAL_SIK.test(String(c).trim()); });
+  }
+  // sonSabit: the last option ("Hepsi ...", "Bunların hiçbiri ...") refers to the others, so it stays last
+  // while the others are shuffled.
   function secenekKaristir(q) {
-    var sabit = q.sabit || q.c.some(function (c) { return /^(Yalnız\s|I,|I ve|II|III|Hiçbiri)/.test(c.trim()); }) ||
-      q.c.every(function (c) { return /^[\d%]/.test(c.trim()); });
-    if (sabit) return q;
-    var sira = karistir(q.c.map(function (_, i) { return i; }));
+    if (sabitMi(q)) return q;
+    var n = q.sonSabit ? q.c.length - 1 : q.c.length;
+    var sira = karistir(q.c.slice(0, n).map(function (_, i) { return i; })).concat(q.sonSabit ? [n] : []);
     return Object.assign({}, q, { c: sira.map(function (i) { return q.c[i]; }), d: sira.indexOf(q.d) });
   }
   // Başka bir düzeyden ortak kullanılan derslerin dosyaları o düzeyin klasöründedir (d.kok).
@@ -51,8 +70,9 @@
   var YEREL = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   function pdfAdresi(o, d) { return (!YEREL && o.pdfResmi) ? o.pdfResmi : yol(d || o, o.pdf); }
   function pdfLink(d, sayfa) {
-    if (!d.pdf) return null;
-    return pdfAdresi(d) + (d.pdfOfset != null ? "#page=" + (sayfa + d.pdfOfset) : "");
+    var adres = pdfAdresi(d);
+    if (!adres) return null;
+    return adres + (d.pdfOfset != null ? "#page=" + (sayfa + d.pdfOfset) : "");
   }
   function ilerleme(d) {
     var top = d.gunler.length, biten = d.gunler.filter(function (g) { return gunTamam(d.kod, g.no); }).length;
@@ -66,6 +86,9 @@
     if (K.onizleme) return true;
     return d.gunler.length > 0 && d.gunler.every(function (g) { return gunTamam(d.kod, g.no); });
   }
+  // A full mock that left out a course (no questions yet) is not assessed against the pass rule.
+  function denemeDegerlendirildi(x) { return x.tam != null ? x.tam : Object.keys(x.sonuc || {}).length === P.dersler.length; }
+  function denemeSonucu(x) { return denemeDegerlendirildi(x) ? (x.basarili ? "başarılı" : "başarısız") : "değerlendirilmedi"; }
   function denemeAcikMi() {
     if (K.onizleme) return true;
     return P.dersler.every(function (d) { return (K.sonu[d.kod] || []).length > 0; });
@@ -92,6 +115,7 @@
   function dersHavuzu(kod) {
     var h = [];
     var d = ders(kod);
+    if (!d) return h; // e.g. a backup from another level holds courses this level does not have
     d.gunler.forEach(function (g) {
       var c = ICERIK.gun[kod + "-" + g.no];
       if (c) c.sorular.forEach(function (s, i) { h.push(Object.assign({ id: kod + "-g" + g.no + "-" + i, kod: kod }, s)); });
@@ -105,10 +129,14 @@
     var c = ICERIK.deneme[kod];
     return c ? c.sorular.map(function (q, i) { return Object.assign({ id: kod + "-d-" + i, kod: kod }, q); }) : [];
   }
+  var soruDizini = {};
   function soruBul(id) {
-    var p = id.split("-"), kod = p[0];
-    var havuz = dersHavuzu(kod).concat(denemeHavuzu(kod));
-    return havuz.filter(function (q) { return q.id === id; })[0];
+    var kod = String(id).split("-")[0];
+    if (!soruDizini[kod]) {
+      soruDizini[kod] = {};
+      dersHavuzu(kod).concat(denemeHavuzu(kod)).forEach(function (q) { soruDizini[kod][q.id] = q; });
+    }
+    return soruDizini[kod][id];
   }
   // ---------- Hata bildirimi (GitHub Issues) ----------
   // Opens a prefilled issue on the project's GitHub page; nothing is sent until the user submits it there.
@@ -147,6 +175,9 @@
   // ---------- Sayfalar ----------
   var kok;
   var zamanlayici = null;
+  // While an exam is running, leaving the page or the exam asks for confirmation (answers are not saved until the end).
+  var aktifSinav = null; // { hash }
+  var CIKIS_SORUSU = "Sınav devam ediyor. Çıkarsan cevapların kaydedilmez. Sınavdan çıkılsın mı?";
   function goster(html) { if (zamanlayici) { clearInterval(zamanlayici); zamanlayici = null; } kok.innerHTML = html; window.scrollTo(0, 0); }
 
   function anaSayfa() {
@@ -181,7 +212,7 @@
     h += dAcik ? "<a class=\"dugme\" href=\"#/deneme\">Deneme başlat</a>" : "<p class=\"kucuk soluk\">" + buyukHarf(dersSayisi()) + " dersin ders sonu testlerini bitirince açılır.</p>";
     var tamlar = K.denemeler.filter(function (x) { return x.tur !== "tek"; });
     if (tamlar.length) {
-      h += "<p class=\"kucuk\">Son tam deneme: " + tamlar.slice(-1)[0].ort + " ortalama · " + (tamlar.slice(-1)[0].basarili ? "başarılı" : "başarısız") + "</p>";
+      h += "<p class=\"kucuk\">Son tam deneme: " + tamlar.slice(-1)[0].ort + " ortalama · " + denemeSonucu(tamlar.slice(-1)[0]) + "</p>";
     }
     h += "</div>";
     var ys = Object.keys(K.yanlislar).length;
@@ -211,7 +242,7 @@
     });
     h += "</ol>";
     var sa = sonuAcikMi(d), sonuVar = !!ICERIK.sonu[kod];
-    h += "<div class=\"kart\"><h3>Ders sonu testi</h3><p>Dersin tamamından 25 soru. Geçmek için en az " + P.dersSonuBaraj + " puan (resmi sınavda ders barajı " + P.basari.konuMin + ").</p>";
+    h += "<div class=\"kart\"><h3>Ders sonu testi</h3><p>Dersin tamamından " + (ICERIK.sonu[kod] ? ICERIK.sonu[kod].sorular.length : P.dersSonuSoru) + " soru. Geçmek için en az " + P.dersSonuBaraj + " puan (resmi sınavda ders barajı " + P.basari.konuMin + ").</p>";
     var gecmis = K.sonu[kod] || [];
     if (gecmis.length) h += "<p class=\"kucuk\">Denemelerin: " + gecmis.map(function (x) { return x.puan; }).join(", ") + "</p>";
     if (!sonuVar) h += "<p class=\"kucuk soluk\">Sorular henüz hazırlanmadı.</p>";
@@ -384,7 +415,8 @@
   function sinav(baslik, sorular, geriLink, bitince, limitSn) {
     sorular = sorular.map(secenekKaristir);
     var cevap = sorular.map(function () { return null; });
-    var i = 0, baslangic = Date.now(), bitti = false, doldu = false;
+    var i = 0, baslangic = Date.now(), bitti = false, doldu = false, sonCizilen = -1;
+    aktifSinav = { hash: location.hash };
     function gecenSn() { return Math.floor((Date.now() - baslangic) / 1000); }
     function bicim(s) { return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
     function sure() { return bicim(limitSn ? Math.min(gecenSn(), limitSn) : gecenSn()); }
@@ -395,7 +427,8 @@
     }
     function ciz() {
       var q = sorular[i];
-      var h = "<div class=\"sinav-ust\"><span class=\"etiket\">" + kac(baslik) + "</span><span class=\"sure\" id=\"sure\">" + saatYazi() + "</span></div>";
+      var h = "<a class=\"geri\" href=\"" + geriLink + "\" id=\"sinavdan-cik\">← Sınavdan çık</a>";
+      h += "<div class=\"sinav-ust\"><span class=\"etiket\">" + kac(baslik) + "</span><span class=\"sure\" id=\"sure\">" + saatYazi() + "</span></div>";
       h += "<div class=\"soru-izgara\">" + sorular.map(function (_, k) {
         return "<button data-k=\"" + k + "\" class=\"" + (k === i ? "aktif " : "") + (cevap[k] != null ? "dolu" : "") + "\">" + (k + 1) + "</button>";
       }).join("") + "</div>";
@@ -407,6 +440,7 @@
       h += "<button class=\"dugme\" id=\"bitir\">Sınavı bitir</button></div>";
       var sakla = zamanlayici; zamanlayici = null;
       kok.innerHTML = h;
+      if (i !== sonCizilen) { window.scrollTo(0, 0); sonCizilen = i; } // not when only an option was picked
       zamanlayici = sakla || setInterval(tik, 1000);
       kok.querySelectorAll(".secenekler button").forEach(function (b) { b.addEventListener("click", function () { var j = +b.dataset.j; cevap[i] = cevap[i] === j ? null : j; ciz(); }); });
       kok.querySelectorAll(".soru-izgara button").forEach(function (b) { b.addEventListener("click", function () { i = +b.dataset.k; ciz(); }); });
@@ -421,6 +455,7 @@
     function sonuc() {
       if (bitti) return;
       bitti = true;
+      aktifSinav = null;
       var gecen = sure();
       sorular.forEach(function (q, k) {
         if (cevap[k] === q.d) { if (K.yanlislar[q.id]) delete K.yanlislar[q.id]; }
@@ -504,7 +539,7 @@
       gecmis.forEach(function (x) {
         var puanlar = Object.keys(x.sonuc || {}).map(function (k) { return k + ": " + x.sonuc[k]; }).join(" · ");
         h += "<tr><td>" + tarihYaz(x.tarih) + "</td><td>" + (x.tur === "tek" ? "tek ders" : "tam") + "</td><td>" + puanlar + "</td><td>" +
-          (x.tur === "tek" ? "—" : "ort. " + x.ort + " · " + (x.basarili ? "başarılı" : "başarısız")) + "</td></tr>";
+          (x.tur === "tek" ? "—" : "ort. " + x.ort + " · " + denemeSonucu(x)) + "</td></tr>";
       });
       h += "</tbody></table></div>";
     }
@@ -529,7 +564,7 @@
       var ort = Math.round(topPuan / dahil.length);
       var tam = tur !== "tek" && dahil.length === P.dersler.length;
       var basarili = tam && hepsiBaraj && ort >= P.basari.ortalamaMin;
-      K.denemeler.push({ tarih: Date.now(), tur: tur, sonuc: sonuc, ort: ort, basarili: basarili, ids: cozulen.map(function (q) { return q.id; }) });
+      K.denemeler.push({ tarih: Date.now(), tur: tur, sonuc: sonuc, ort: ort, tam: tam, basarili: basarili, ids: cozulen.map(function (q) { return q.id; }) });
       kaydet();
       var mesaj;
       if (tur === "tek") mesaj = hepsiBaraj ? "Bu dersten " + P.basari.konuMin + " barajını geçtin. Genel başarı için " + dersSayisi() + " dersin ortalaması en az " + P.basari.ortalamaMin + " olmalı." : "Bu ders için " + P.basari.konuMin + " barajı geçilemedi.";
@@ -573,13 +608,13 @@
         try { veri = JSON.parse(okuyucu.result); } catch (err) { alert("Dosya okunamadı: geçerli bir yedek dosyası değil."); return; }
         // New backups wrap the record ({ anahtar, ilerleme }); older ones are the bare record.
         var kayit = veri && veri.ilerleme ? veri.ilerleme : veri;
-        if (!kayit || typeof kayit !== "object" || typeof kayit.gunler !== "object" || kayit.gunler === null) {
+        if (!kayit || typeof kayit !== "object" || !kayit.gunler || typeof kayit.gunler !== "object" || Array.isArray(kayit.gunler)) {
           alert("Dosya okunamadı: içinde ilerleme kaydı yok."); return;
         }
         if (veri.anahtar && veri.anahtar !== ANAHTAR &&
           !confirm("Bu yedek başka bir düzeye ait (" + (veri.duzey || veri.anahtar) + "), sen şu an " + document.title + " sayfasındasın. Yine de yüklensin mi?")) return;
         if (!confirm("Bu tarayıcıdaki mevcut ilerlemenin yerine yedekteki ilerleme yüklenecek. Onaylıyor musun?")) return;
-        K = Object.assign(bosKayit(), kayit); kaydet();
+        K = duzKayit(kayit); kaydet();
         alert("İlerleme içe aktarıldı."); location.hash = "#/";
       };
       okuyucu.onerror = function () { alert("Dosya okunamadı."); };
@@ -635,6 +670,7 @@
     f.innerHTML = "<p><b>Resmî değildir.</b> Bu uygulamanın SPL, SPK veya Borsa İstanbul ile hiçbir bağlantısı yoktur. " +
       "İçerik, SPL'nin çalışma notlarından yapay zekâ yardımıyla hazırlanmıştır ve hata içerebilir; sınava hazırlanırken SPL'nin güncel resmî çalışma notlarını esas al.</p>" +
       "<p><a target=\"_blank\" rel=\"noopener\" href=\"" + kac(hataAdresi("Hata: " + document.title, "**Nerede:** " + document.title + SORUN_SORUSU)) + "\">Hata bildir ↗</a> · " +
+      "<a href=\"../../index.html\">Tüm düzeyler</a> · " +
       "<a target=\"_blank\" rel=\"noopener\" href=\"" + DEPO + "/blob/main/LICENSE.md\">Lisans</a> · " +
       "<a target=\"_blank\" rel=\"noopener\" href=\"" + DEPO + "\">GitHub</a> · İlerlemen yalnızca bu tarayıcıda saklanır.</p>";
     kok.parentNode.insertBefore(f, kok.nextSibling);
@@ -651,14 +687,26 @@
       if (d.deneme) dosyalar.push(yol(d, "icerik/" + d.kod + "/deneme.js"));
     });
     var kalan = dosyalar.length;
-    function bitti() { if (--kalan <= 0) { window.addEventListener("hashchange", yonlendir); yonlendir(); } }
+    function adresDegisti() {
+      if (aktifSinav && location.hash !== aktifSinav.hash) {
+        if (!confirm(CIKIS_SORUSU)) { history.replaceState(null, "", aktifSinav.hash); return; }
+        aktifSinav = null;
+      }
+      yonlendir();
+    }
+    window.addEventListener("beforeunload", function (e) { if (aktifSinav) { e.preventDefault(); e.returnValue = ""; } });
+    function bitti() { if (--kalan <= 0) { window.addEventListener("hashchange", adresDegisti); yonlendir(); } }
     // Bulunulan adrese giden bağlantı (ör. deneme sonucundaki "Deneme sayfası") hashchange üretmez; sayfayı yeniden çiz.
     document.addEventListener("click", function (e) {
       // Kilitli güne tıklanınca kısa uyarı; başka bir yere tıklanınca uyarı kapanır.
       if (e.target.closest && e.target.closest("[data-kilit]")) uyariGoster("Bu güne başlamak için önceki günleri tamamlamalısın.");
       else uyariKapat();
       var a = e.target.closest && e.target.closest("a[href^='#']");
-      if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); yonlendir(); }
+      if (a && a.getAttribute("href") === location.hash) {
+        e.preventDefault();
+        if (aktifSinav) { if (!confirm(CIKIS_SORUSU)) return; aktifSinav = null; }
+        yonlendir();
+      }
     });
     if (!kalan) { kalan = 1; bitti(); return; }
     dosyalar.forEach(function (f) {

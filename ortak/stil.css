@@ -130,7 +130,7 @@ a.kart:hover { border-color: var(--vurgu); }
 .gun-gezinme { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 4px 0 16px; font-size: 14px; }
 .gun-gezinme a { text-decoration: none; }
 .gun-gezinme > :last-child { text-align: right; }
-.okuma-son + .gun-gezinme { border-top: 1px solid var(--cizgi); padding-top: 14px; }
+.okuma-son ~ .gun-gezinme { border-top: 1px solid var(--cizgi); padding-top: 14px; }
 .tablo { overflow-x: auto; margin: 14px 0; }
 table { border-collapse: collapse; width: 100%; font-size: 15px; }
 th, td { border: 1px solid var(--cizgi); padding: 6px 10px; text-align: left; vertical-align: top; }
@@ -185,5 +185,11 @@ details.cevap.hata summary { color: var(--hata); }
   border-top: 1px solid var(--cizgi); color: var(--soluk); font-size: 13px; line-height: 1.5;
 }
 .alt-bilgi p { margin: 4px 0; }
+@media (max-width: 560px) { .alt-bilgi { margin-top: -24px; } }
+
+/* Keyboard focus: a clear ring on links, buttons and form controls. */
+a:focus-visible, button:focus-visible, label:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--vurgu); outline-offset: 2px;
+}
 a.hata-bildir { color: var(--soluk); }
 a.hata-bildir:hover { color: var(--vurgu); }

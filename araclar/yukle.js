@@ -7,12 +7,15 @@ const vm = require("vm");
 
 const KOK = path.resolve(__dirname, "..");
 
-// Uygulamadaki kuralın aynısı (ortak/js/app.js, secenekKaristir): bu şıklar karıştırılmaz.
-// Same rule as the app: these option sets keep their order on screen.
+// Uygulamadaki kuralın aynısı (ortak/js/app.js, SABIT_SIK / SAYISAL_SIK): bu şıklar karıştırılmaz.
+// Same rule as the app: these option sets keep their order on screen. kontrol.js checks that the
+// two regular expressions below are identical to the ones in app.js.
+const SABIT_SIK = /^(Yalnız\s+(I|II|III|IV|V)\b|(I|II|III|IV|V)(\s|,|$)|Hiçbiri(?![a-zçğıöşü]))/;
+const SAYISAL_SIK = /^[-−+]?[\d%]/;
 function sabitMi(q) {
   return !!q.sabit ||
-    q.c.some(c => /^(Yalnız\s|I,|I ve|II|III|Hiçbiri)/.test(String(c).trim())) ||
-    q.c.every(c => /^[\d%]/.test(String(c).trim()));
+    q.c.some(c => SABIT_SIK.test(String(c).trim())) ||
+    q.c.every(c => SAYISAL_SIK.test(String(c).trim()));
 }
 
 // Tüm ders klasörleri: [{ duzey, kod, klasor }]
@@ -68,4 +71,4 @@ function secilenler(argv) {
   return bulunan;
 }
 
-module.exports = { KOK, sabitMi, dersler, yukle, sorular, secilenler };
+module.exports = { KOK, SABIT_SIK, SAYISAL_SIK, sabitMi, dersler, yukle, sorular, secilenler };

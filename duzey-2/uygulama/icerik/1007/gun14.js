@@ -61,6 +61,7 @@ Elde fazla nakit tutmak çoğu zaman **anlamsızdır**; fazla nakit **kısa sür
 `,
   sorular: [
     {
+      sonSabit: true,
       s: "Aşağıdakilerden hangisi kasa yönetiminde karar verilecek **üç konudan biri değildir**?",
       c: ["Tahsilat ve ödeme yöntemlerinin geliştirilmesi", "Optimum nakit miktarının belirlenmesi", "Nakit fazlasının kısa süreli olarak değerlendirilmesi", "Uzun vadeli tahvil ihracı ile sermaye yapısının belirlenmesi", "Hepsi kasa yönetiminin konularıdır"],
       d: 3,

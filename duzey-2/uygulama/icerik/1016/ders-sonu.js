@@ -52,7 +52,8 @@ SPL.dersSonu("1016", {
       k: "1016 resmi not s. 165, 169"
     },
     {
-      s: "İşletmenin faaliyetlerinin sona ermesi hâlinde düzenlenen envanterlerden biri **değildir**?",
+      sonSabit: true,
+      s: "Aşağıdakilerden hangisi, işletmenin faaliyetlerinin sona ermesi hâlinde düzenlenen envanterlerden biri **değildir**?",
       c: ["İşi bırakma envanteri", "Tasfiye envanteri", "İflas envanteri", "İşe başlama envanteri", "Bunların hepsi faaliyetin sona ermesinde düzenlenir"],
       d: 3,
       a: "Faaliyetin sona ermesinde **işi bırakma**, **tasfiye** veya **iflas** envanteri düzenlenir. **İşe başlama envanteri** ilk işe başlayan işletmelerde dönem başında yapılan envanterdir.",

@@ -90,6 +90,7 @@ Belirli bir tarihteki **varlık**, **yükümlülük** ve **özkaynakları** gös
       k: "1016 resmi not s. 200-201"
     },
     {
+      sonSabit: true,
       s: "Genel raporlama ilkelerine göre **tahakkuk esasına** göre düzenlenmeyen finansal tablo hangisidir?",
       c: ["Finansal durum tablosu", "Kâr veya zarar tablosu", "Nakit akış tablosu", "Özkaynak değişim tablosu", "Hepsi tahakkuk esasına göre düzenlenir"],
       d: 2,

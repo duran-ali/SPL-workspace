@@ -4,11 +4,17 @@
   function kacir(s) {
     return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
+  // Code spans are set aside first so that * inside them stays literal. Single * marks italics only
+  // at word edges, so a product such as 100*r*t is not turned into italics.
+  var HARF = "0-9A-Za-zÇĞİÖŞÜçğıöşü";
+  var ITALIK = new RegExp("(^|[^*" + HARF + "])\\*(?![\\s*])(.+?)\\*(?![*" + HARF + "])", "g");
   function satirIci(s) {
-    return kacir(s)
+    var kodlar = [];
+    s = kacir(s).replace(/`(.+?)`/g, function (_, k) { kodlar.push(k); return "\u0000" + (kodlar.length - 1) + "\u0000"; });
+    return s
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-      .replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g, "$1<em>$2</em>")
-      .replace(/`(.+?)`/g, "<code>$1</code>");
+      .replace(ITALIK, "$1<em>$2</em>")
+      .replace(/\u0000(\d+)\u0000/g, function (_, n) { return "<code>" + kodlar[+n] + "</code>"; });
   }
   function tabloHucreleri(satir) {
     return satir.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (h) { return h.trim(); });
@@ -37,7 +43,7 @@
         while (i < satirlar.length && /^>\s?/.test(satirlar[i])) { al.push(satirlar[i].replace(/^>\s?/, "")); i++; }
         var tur = "bilgi";
         var ilk = al[0] || "";
-        var m = ilk.match(/^\[!(\w+)\]\s*(.*)$/);
+        var m = ilk.match(/^\[!([\wçğıöşüÇĞİÖŞÜ]+)\]\s*(.*)$/);
         if (m) { tur = m[1].toLowerCase(); al[0] = m[2]; }
         html.push("<aside class=\"kutu kutu-" + tur + "\">" + md(al.join("\n")) + "</aside>");
         continue;
@@ -61,7 +67,11 @@
             if ((sg >= 2 && ogeler.length) || ayniTur) { i = j; continue; }
             break;
           }
-          if (madde && girinti < 2) { ogeler.push({ m: madde[2], alt: [] }); i++; continue; }
+          // A top-level item (or the first line, even if indented, so the loop always moves on).
+          if (madde && (girinti < 2 || !ogeler.length)) {
+            if (ogeler.length && sirali !== /\d/.test(madde[1])) break; // a bullet list right after a numbered one starts a new list
+            ogeler.push({ m: madde[2], alt: [] }); i++; continue;
+          }
           if (girinti >= 2 && ogeler.length) {
             var tip = madde ? (/\d/.test(madde[1]) ? "ol" : "ul") : "p";
             ogeler[ogeler.length - 1].alt.push({ tip: tip, t: madde ? madde[2] : sat.trim() });

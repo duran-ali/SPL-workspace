@@ -31,7 +31,8 @@ def cikar(pdf, cikti):
 
 
 def oku(metin, ofset):
-    parca = ISARET.split(io.open(metin, encoding="utf-8").read())
+    with io.open(metin, encoding="utf-8") as f:
+        parca = ISARET.split(f.read())
     return {int(parca[i]) - ofset: parca[i + 1] for i in range(1, len(parca), 2)}
 
 

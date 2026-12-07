@@ -54,7 +54,7 @@ duzey-2/
 └── kaynaklar/                ← download list (README.md); PDFs are not in the repository
 ```
 
-The app code and styles are shared by both levels and live in [`../ortak/`](../ortak/).
+The app code and styles are shared by all levels and live in [`../ortak/`](../ortak/).
 
 ## Keeping up to date
 - The study notes were last updated on 2026-06-30. Before each exam period, check the "Güncelleme Tablosu" (update table) at https://spl.com.tr/sinav-calisma-notlari/

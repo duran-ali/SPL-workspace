@@ -15,11 +15,11 @@ SPL.dersSonu("1003", {
       k: "1003 resmi not s. 25"
     },
     {
-      s: "Artırım öncesi kapanış fiyatı 90 TL olan bir hissede %50 oranında bedelsiz sermaye artırımı yapılacaktır. Bölünme günü teorik fiyat nedir?",
-      c: ["30 TL", "40 TL", "45 TL", "50 TL", "60 TL"],
-      d: 4,
-      a: "Bedelsizde Ft = Fk ÷ (1 + n) = 90 ÷ 1,5 = **60 TL**.",
-      k: "1003 resmi not s. 52"
+      s: "Bedelsiz sermaye artırımıyla edinilen yeni payların yatırımcının hesabına geçmesi **vergi** açısından ne sonuç doğurur?",
+      c: ["Gerçek kişiler için gelir sayılır ve %10 stopaja tabidir", "Tüzel kişilerde kurumlar vergisi matrahına eklenir", "Vergisel yükümlülük doğmaz; şekil değişikliği sayılır", "Edinilen pay adedi üzerinden damga vergisi doğar", "Beyanname ile bildirilir ancak vergi hesaplanmaz"],
+      d: 2,
+      a: "Bedelsiz pay edinimi yatırımcı için gelir veya kazanç sayılmaz; yalnızca mevcut varlığın **şekil değiştirmesidir**. Bu nedenle paylar hesaba geçerken gerçek veya tüzel kişi yatırımcı için **vergisel yükümlülük doğmaz**. Bu payların ileride satılmasından doğan kazanç ise vergi rejimine tabidir.",
+      k: "1003 resmi not s. 53"
     },
     {
       s: "Nakit temettü sürecinde MKK'nın hak sahiplerini kesinleştirdiği \"kayıt tarihi\" hangisidir?",

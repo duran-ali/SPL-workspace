@@ -184,6 +184,7 @@ Sermayesinin veya oy haklarının **%51 veya fazlası** doğrudan ya da dolaylı
       k: "1004 resmi not s. 103"
     },
     {
+      sonSabit: true,
       s: "TOKİ'nin **ihraççı** olduğu bir gayrimenkul sertifikası ihracında aşağıdaki şartlardan hangisi **aranmaya devam eder**?",
       c: ["Son 5 yılda yarı büyüklükte bir proje tamamlamış olma şartı", "Özkaynakların ödenmiş veya çıkarılmış sermayeden yüksek olması şartı", "Yatırım yapılabilir seviyede uzun vadeli derecelendirme notu şartı", "Yatırımcıların doğrudan konut alanlarla eşit haklarının düzenlenmesi", "Bunların hiçbiri aranmaz; TOKİ tüm şartlardan kendiliğinden muaftır"],
       d: 3,

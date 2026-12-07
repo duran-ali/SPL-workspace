@@ -100,6 +100,7 @@ Yardımcı hesaplar: **cüzdandaki**, **tahsildeki**, **iskontodaki**, **cirodak
       k: "1016 resmi not s. 31"
     },
     {
+      sonSabit: true,
       s: "Aşağıdakilerden hangisi **kambiyo senetlerinden (ticari senetlerden)** biri **değildir**?",
       c: ["Poliçe", "Bono (emre muharrer senet)", "Çek", "Mal (emtia) senedi", "Hepsi kambiyo senedidir"],
       d: 3,

@@ -213,6 +213,7 @@ SPL.deneme("1016", {
       k: "1016 resmi not s. 199"
     },
     {
+      sonSabit: true,
       s: "Raporlama dönemi sonu değiştiği için yıllık tablolar bir yıldan **uzun veya kısa** bir dönem için sunulursa dipnotlarda hangisinin açıklanması gerekmez?",
       c: ["Raporlama döneminin değiştiği", "Farklı dönem kullanılmasının nedeni", "Tutarların tam anlamıyla karşılaştırılabilir olmadığı", "Yeni dönemin vergi matrahına etkisi", "Bunların tümü açıklanır"],
       d: 3,

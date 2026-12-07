@@ -143,6 +143,7 @@ SPL.deneme("1007", {
       k: "1007 resmi not s. 61"
     },
     {
+      sonSabit: true,
       s: "Alacak yönetiminde sorunun temel yönlerini oluşturan **üç değişkene** ilişkin kararlar arasında hangisi **yer almaz**?",
       c: ["Satış koşullarının saptanması", "Stokların ekonomik sipariş miktarının belirlenmesi", "Kredili satış önerisinin kabul veya reddi", "Tahsili gecikmiş alacaklara ilişkin tahsilat politikası", "Hepsi alacak yönetiminin kararlarıdır"],
       d: 1,

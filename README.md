@@ -120,7 +120,7 @@ SPL.gun("1016", 1, {
 - `ders-sonu.js`: `SPL.dersSonu("<code>", { sorular: [25 questions] })`
 - `deneme.js`: `SPL.deneme("<code>", { sorular: [50 questions] })`, a pool used only in mock exams.
 - Lesson boxes: `> [!bilgi]` (information), `> [!dikkat]` (caution), `> [!ezber]` (memorise). A plain `>` quote is a `bilgi` box.
-- **Option shuffling.** The app shuffles options at display time, except for fixed-order sets: options starting with "Yalnız", "I,", "I ve", "II", "III" or "Hiçbiri", all-numeric options, or a question marked `sabit: true`. In fixed-order questions the position in `c` is the position the user sees.
+- **Option shuffling.** The app shuffles options at display time, except for fixed-order sets: statement lists (an option such as "Yalnız I", "I ve II" or "II, III"), an option that is exactly "Hiçbiri" or starts with "Hiçbiri" followed by a space or punctuation, all-numeric options (a leading + or − sign is allowed), or a question marked `sabit: true`. In fixed-order questions the position in `c` is the position the user sees. A question marked `sonSabit: true` keeps its last option in place (for "Hepsi ..." or "Bunların hiçbiri ...", which refer to the other options) and shuffles the others. The rule lives in `ortak/js/app.js` (`SABIT_SIK`, `SAYISAL_SIK`) and is mirrored in `araclar/yukle.js`; `kontrol.js` reports an error if the two differ.
 
 ## Question quality rules
 Every course is checked against these rules before it is published:
