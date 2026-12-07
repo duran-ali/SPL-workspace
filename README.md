@@ -35,9 +35,9 @@ A free study app for the licensing exams that SPL (Sermaye Piyasası Lisanslama 
 |---|---|---|---|
 | Level 1 (Düzey 1) | **Ready** | 1001, 1003, 1005, 1012 | [`duzey-1/`](duzey-1/) |
 | Level 2 (Düzey 2) | **Ready** | 1002, 1004, 1006, 1007, 1010, 1016 + 1003, 1005, 1012 shared with Level 1 | [`duzey-2/`](duzey-2/) |
-| Level 3 (Düzey 3) | **In progress** | 1008 ready; 1009 and 1013 (taxation) coming; nine courses shared with Level 2 | [`duzey-3/`](duzey-3/) |
+| Level 3 (Düzey 3) | **Ready** | 1008, 1009, 1013 + nine courses shared with Level 2 | [`duzey-3/`](duzey-3/) |
 
-Level 1 has about 860 questions; Level 2 adds about 2,100 in its own six courses and Level 3 about 280 so far. Course lists, topic summaries and question counts are in each level's README: [`duzey-1/README.md`](duzey-1/README.md) · [`duzey-2/README.md`](duzey-2/README.md) · [`duzey-3/README.md`](duzey-3/README.md)
+Level 1 has about 860 questions; Level 2 adds about 2,100 in its own six courses and Level 3 about 980 in its own three courses. Course lists, topic summaries and question counts are in each level's README: [`duzey-1/README.md`](duzey-1/README.md) · [`duzey-2/README.md`](duzey-2/README.md) · [`duzey-3/README.md`](duzey-3/README.md)
 
 ## Using the app
 
