@@ -84,7 +84,6 @@ SPL-workspace/
 ├── duzey-2/                   ← Level 2, same layout; shared courses load from duzey-1/
 ├── duzey-3/                   ← Level 3, same layout; shared courses load from duzey-2/ and duzey-1/
 ├── araclar/                   ← command-line check tools (Node.js, Python); see araclar/README.md
-├── CLAUDE.md                  ← working rules for AI agents
 ├── LICENSE.md, LICENSES/
 └── .nojekyll                  ← GitHub Pages serves files as they are
 ```
@@ -151,8 +150,6 @@ node araclar/kontrol.js
 node araclar/benzer.js 1016
 ```
 To test the app in a browser, serve the folder (`python -m http.server 8766`) and open `http://localhost:8766/duzey-2/uygulama/index.html`. Turn on preview mode in Ayarlar to open every day and test without completing the earlier ones.
-
-AI agents: the working rules are in [`CLAUDE.md`](CLAUDE.md).
 
 **Ground rules for changes**
 - Do not commit SPL's PDFs or text extracts of them. They are copyrighted; `.gitignore` excludes `duzey-*/kaynaklar/**/*.pdf` and `duzey-*/kaynaklar/metin/`.
